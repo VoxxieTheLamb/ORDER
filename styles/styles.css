@@ -17,3 +17,17 @@ canvas {
     align-items: center;
     gap: 200px;
 }
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: radial-gradient(circle at top, #0c1e3e 0%, #030712 85%);
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+}

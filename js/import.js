@@ -2,6 +2,7 @@
     const scripts = [
         'js/utilities/loader.js', // NOTE FOR FUTURE VOXXIE: Keep this on top, this loads all 'dependencies' for the rest of the application
         'js/utilities/resizer.js', // NOTE: This should only load once, it handles resizing both canvases to the correct dimensions
+        'js/utilities/phoneHandler.js'
         
     ];
     const target = document.head || document.documentElement;

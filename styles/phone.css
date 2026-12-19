@@ -1,0 +1,129 @@
+html:has(body.maintenance-locked),
+body.maintenance-locked {
+  overflow: hidden !important;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
+#order-mobile-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  z-index: 2147483647;
+  background: radial-gradient(circle at top, #0c1e3e 0%, #030712 85%);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top))
+           max(12px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom))
+           max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  overflow: hidden; /* Strictly prevents any scroll/overflow */
+  text-align: center;
+  -webkit-text-size-adjust: 100%;
+}
+
+#order-mobile-overlay.is-active {
+  display: flex;
+}
+
+#order-mobile-overlay *,
+#order-mobile-overlay *::before,
+#order-mobile-overlay *::after {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+#order-mobile-overlay .mobile-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: 100%;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1.5px solid #38bdf8;
+  border-radius: 18px;
+  padding: 20px 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#order-mobile-overlay .mobile-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.15);
+  border: 1px solid #facc15;
+  color: #fde047;
+  font-size: clamp(9.5px, 2.6vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.35;
+  margin-bottom: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#order-mobile-overlay .mobile-title {
+  margin: 0 0 8px 0;
+  font-size: clamp(1.35rem, 6vw, 1.9rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+#order-mobile-overlay .mobile-desc {
+  margin: 0 0 14px 0;
+  font-size: clamp(0.84rem, 3.5vw, 0.95rem);
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+#order-mobile-overlay .mobile-desc strong {
+  color: #38bdf8;
+}
+
+#order-mobile-overlay .mobile-schedule {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(2, 132, 199, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-size: clamp(0.75rem, 3.1vw, 0.84rem);
+  line-height: 1.4;
+  color: #bae6fd;
+}
+@media (max-height: 500px) {
+  #order-mobile-overlay .mobile-card {
+    padding: 14px 14px;
+  }
+  #order-mobile-overlay .mobile-badge {
+    margin-bottom: 8px;
+    padding: 4px 10px;
+  }
+  #order-mobile-overlay .mobile-title {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+  #order-mobile-overlay .mobile-desc {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+  #order-mobile-overlay .mobile-schedule {
+    padding: 8px 10px;
+    font-size: 0.74rem;
+  }
+}
+

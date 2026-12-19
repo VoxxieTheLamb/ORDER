@@ -15,6 +15,11 @@
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
 
+* v0.3.0
+    * Added phoneHandler.js
+    * Added extra to HTML, CSS
+    * Added phone.css
+
 * v0.2.0
 	* Connected application resources
 	* Added styles.css & import.js

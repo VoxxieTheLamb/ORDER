@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
     <title>O R D E R</title>
     <link rel="icon" type="image/x-icon" href="order.ico">
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/phone.css">
     <script src="js/import.js" defer></script>
 </head>
 <body>
@@ -14,6 +16,21 @@
         <canvas id="consoleCanvas"></canvas>
     </section>
     <canvas id="simulationCanvas"></canvas>
-    
+    <div id="order-mobile-overlay" aria-hidden="true">
+        <div class="mobile-card">
+            <div class="mobile-badge">
+                📊 O R D E R 📊
+            </div>
+            <h1 class="mobile-title">
+                Phone Detected!
+            </h1>
+            <p class="mobile-desc">
+                We've noticed your device is a <strong>phone,</strong> and ORDER is built for desktops, laptops, and tablets! To proceed, click "Continue" Below.
+            </p>
+            <button class="mobile-schedule" id="button-mobile">
+                📅 <strong>Continue</strong>
+            </button>
+        </div>
+    </div>
 </body>
 </html>
