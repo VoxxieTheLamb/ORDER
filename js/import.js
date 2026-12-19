@@ -1,0 +1,17 @@
+(function () {
+    const scripts = [
+        'js/utilities/loader.js', // NOTE FOR FUTURE VOXXIE: Keep this on top, this loads all 'dependencies' for the rest of the application
+        'js/utilities/resizer.js', // NOTE: This should only load once, it handles resizing both canvases to the correct dimensions
+        
+    ];
+    const target = document.head || document.documentElement;
+    scripts.forEach((src) => {
+        const s = document.createElement('script');
+        s.onerror = () => {
+            console.error(`Failed to load: ${src}`);
+        };
+        s.src = src;
+        s.async = false;
+        target.appendChild(s);
+    });
+})();

@@ -4,22 +4,26 @@
 
 ### OFFICIAL CHANGELOG FOR PROJECT: ORDER
 
-#### CURRENTLY IN VERSION: 0.0.0.1
+#### CURRENTLY IN VERSION: 0.2.0
 
 ## ==================================
 
 ## HOW TO READ VERSIONS
 
-* Version    Meaning
-* 0.0.0.0.xx    Bugfix/Emergency Bugfix
-* 0.0.0.x       Minor Changes/Adding Sections
-* 0.0.x.0       System Milestones - per Section
-* 0.x.0.0       Major Development/Big Feature Added
-* x.0.0.0       True Stable release
+* Version Format: MAJOR.MINOR.PATCH
+* 0.0.x (Patch): Bugfixes, emergency fixes, and minor tweaks.
+* 0.x.0 (Minor): New features, added sections, or system milestones during development.
+* x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
 
-## ---------------------------------------
+* v0.2.0
+	* Connected application resources
+	* Added styles.css & import.js
+	* Added Favicon
+	* Added basic styling to styles.css
+	* Added files loader.js and resizer.js
+	* Added dynamic resize handling
 
-* v0.0.0.1
-  * Startup of PROJECT: ORDER
-  * Created boilerplate for HTML
-  * Created folders and subfolders
+* v0.1.0
+	* Startup of PROJECT: ORDER
+	* Created boilerplate for HTML
+	* Created folders and subfolders
