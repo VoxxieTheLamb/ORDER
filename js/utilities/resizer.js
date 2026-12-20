@@ -5,9 +5,9 @@ function draw() {
   cctx.fillRect(0, 0, consoleCanvas.width, consoleCanvas.height);
 }
 
-function resizeCanvas() {
+async function resizeCanvas() {
   simCanvas.width = (window.innerWidth - 100);
-  simCanvas.height = (window.innerHeight - 300);
+  simCanvas.height = (window.innerHeight - 400);
   consoleCanvas.width = (window.innerWidth - 1400);
   consoleCanvas.height = 200;
   window.simCanvasTop = 0;
@@ -16,7 +16,10 @@ function resizeCanvas() {
   window.simCanvasRight = simCanvas.width - 1;
   window.consoleCanvasTop = 0;
   window.consoleCanvasBottom = consoleCanvas.height - 1;
-  draw(); 
+  draw();
+  await drawBars(simCanvas.width, simCanvas.height); 
+  console.log(simCanvas.width, simCanvas.height);
+  console.log(barArray.length, barAmount);
 }
 
 window.addEventListener('resize', resizeCanvas);

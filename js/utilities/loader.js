@@ -1,11 +1,30 @@
 window.simCanvas = document.getElementById('simulationCanvas');
-window.sctx = simCanvas.getContext('2d');
+window.shuffleBtn = document.getElementById('shuffleBtn');
+window.delaySlider = document.getElementById('delay');
+window.barSlider = document.getElementById('bars');
+window.sortSelect = document.getElementById("sortSelect");
 window.consoleCanvas = document.getElementById('consoleCanvas');
+window.sortBtn = document.getElementById('sortBtn');
+window.sctx = simCanvas.getContext('2d');
 window.cctx = consoleCanvas.getContext('2d');
-window.simCanvasTop = 0; // Purely for readability
-window.simCanvasBottom = simCanvas.height - 1; // It feels counter intuitive but it's correct
+window.simCanvasTop = 0;
+window.simCanvasBottom = simCanvas.height - 1;
 window.simCanvasLeft = 0;
 window.simCanvasRight = simCanvas.width - 1;
 window.consoleCanvasTop = 0; // Same here
 window.consoleCanvasBottom = consoleCanvas.height - 1;
+window.readCount = 0;
+window.writeCount = 0;
+window.delay = 65;
+window.bars = 100;
+window.sort = 0;
 window.MAINTENANCE_MODE = true;
+window.isSorting = false;
+window.currentSort = null;
+window.chosenSort = sortSelect.value;
+window.sorters = {
+    bubble(event){
+        if(event === 'start') bubbleSort();
+        else stopSort();
+    },
+};

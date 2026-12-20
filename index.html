@@ -8,12 +8,65 @@
     <link rel="icon" type="image/x-icon" href="order.ico">
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="styles/phone.css">
+    <link rel="stylesheet" href="styles/buttons.css">
+    <link rel="stylesheet" href="styles/slider.css">
     <script src="js/import.js" defer></script>
 </head>
 <body>
     <section id="center">
         <h1>ORDER</h1>
         <canvas id="consoleCanvas"></canvas>
+    </section>
+    <section id="center">
+        <button id="shuffleBtn" class="btn-sleek">Shuffle System</button>
+        <label for="sortSelect">Choose a Sorter:</label>
+        <div class="select-sleek-wrap">
+            <select name="sorts" id="sortSelect" class="select-sleek">
+                <option value="" disabled selected>--Please choose an option--</option>
+                <option value="Bubble">Bubble</option>
+                <option value="Selection">Selection</option>
+                <option value="Insertion">Insertion</option>
+            </select>
+        </div>
+        <div class="slider-sleek-wrap">
+            <div class="slider-sleek-header">
+                <label class="slider-sleek-label" for="delay-setting">Delay (in Milliseconds)</label>
+                <output class="slider-sleek-value" id="delay">65ms</output>
+            </div>
+            <input
+            class="slider-sleek"
+            id="volume-slider"
+            type="range"
+            min="1"
+            max="500"
+            value="65"
+            style="--fill: 65%"
+            oninput="
+            this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
+            document.getElementById('delay').textContent = this.value + 'ms';
+            window.delay = this.value;
+            "
+            />
+            <div class="slider-sleek-header">
+                <label class="slider-sleek-label" for="delay-setting">Bar Amount</label>
+                <output class="slider-sleek-value" id="bars">65 bars</output>
+            </div>
+            <input
+            class="slider-sleek"
+            id="volume-slider"
+            type="range"
+            min="5"
+            max="500"
+            value="65"
+            style="--fill: 65%"
+            oninput="
+            this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
+            document.getElementById('bars').textContent = this.value + ' bars';
+            window.bars = this.value;
+            "
+            />
+        </div>
+        <button id="sortBtn" class="btn-sleek">Sort!</button>
     </section>
     <canvas id="simulationCanvas"></canvas>
     <div id="order-mobile-overlay" aria-hidden="true">
