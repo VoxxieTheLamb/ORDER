@@ -24,7 +24,7 @@ window.currentSort = null;
 window.chosenSort = sortSelect.value;
 window.sorters = {
     bubble(event){
-        if(event === 'start') bubbleSort();
+        if(event === 'start') bubbleSort(barArray);
         else stopSort();
     },
 };
