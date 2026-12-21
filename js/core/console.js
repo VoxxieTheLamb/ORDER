@@ -301,7 +301,7 @@ async function endSort(array) {
         highlightCurrentBar(array[idx]);
     }
     await drawBars(simCanvas.width, simCanvas.height);
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 1000));
     for (let idx = 0; idx < array.length; idx++) {
         returnCurrentBar(array[idx]);
     }
@@ -313,11 +313,38 @@ async function endSort(array) {
     sortBtn.innerText = "Sort!";
     window.isSorting = false;
 }
+
 async function readAllSorts() {
+    const sortName = window.currentSort || "Unknown";
+    if (!window.sessionSolves[sortName]) {
+        window.sessionSolves[sortName] = [];
+    }
+
+    const run = {
+        bars: window.bars,
+        reads: window.readCount,
+        writes: window.writeCount,
+        total: window.readCount + window.writeCount,
+        delay: window.delay
+    };
+
+    window.sessionSolves[sortName].push(run);
+
+    const totalRuns = Object.values(window.sessionSolves).reduce((acc, arr) => acc + arr.length, 0);
+    statsBtn.innerText = `Sort Averages (${totalRuns})`;
+
+    const totals = window.sessionSolves[sortName].map(r => r.total);
+    const mo3 = getRollingAverage(totals, 3) ?? "—";
+    const mo5 = getRollingAverage(totals, 5) ?? "—";
+    const mo12 = getRollingAverage(totals, 12) ?? "—";
+
+    renderStatsModal();
+
     consoles.success(
-        `Sort: ${window.currentSort}\nBar Count: ${window.bars}\nReads: ${window.readCount}\nWrites: ${window.writeCount}\nDelay: ${window.delay}ms`,
+        `Sort: ${sortName} (#${totals.length})\nBar Count: ${run.bars}\nReads: ${run.reads} | Writes: ${run.writes}\nTotal Ops: ${run.total}\nMo3: ${mo3} | Mo5: ${mo5} | Mo12: ${mo12}`,
         true
     );
 }
+
 
 consoles.system("System Initialized.")

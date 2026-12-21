@@ -1,5 +1,5 @@
 async function split(array, lower, upper){
-    let pivot = array[upper].height;
+    let pivot = getValue(array, upper);
     let wall = lower;
     for(let a = lower; a < upper; a++){
         let idx = getValue(array, a);

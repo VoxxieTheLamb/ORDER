@@ -36,7 +36,8 @@ const sortAlgorithms = {
     quick: "quickSort",
     heap: "heapSort",
     bogo: "bogoSort",
-    advancedBogo: "advancedBogoSort"
+    advancedBogo: "advancedBogoSort",
+    intro: "introSort"
 };
 
 window.sorters = new Proxy(sortAlgorithms, {

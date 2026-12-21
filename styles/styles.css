@@ -11,11 +11,11 @@ html, body {
 canvas {
     border: 1px #555 solid;
 }
-#center {
+.center {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 200px;
+    gap: 100px;
 }
 .overlay {
     position: fixed;

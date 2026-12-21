@@ -15,6 +15,14 @@ function setObject(array, idx, newObject){
     return (array[idx] = newObject);
 }
 async function swap(array, a, b){
+    if(!checkSort()) return;
+    let valA = getObject(array, a);
+    let valB = getObject(array, b);
+    setObject(array, a, valB);
+    setObject(array, b, valA);
+    await drawBars(simCanvas.width, simCanvas.height);
+}
+async function swapS(array, a, b){
     let valA = getObject(array, a);
     let valB = getObject(array, b);
     setObject(array, a, valB);
@@ -37,7 +45,7 @@ async function shuffle(array){
         let tempC = bar.color;
         bar.color = "#00ff00";
         const randomIdx = Math.floor(Math.random() * (j + 1));
-        await swap(array, j, randomIdx);
+        await swapS(array, j, randomIdx);
         bar.color = tempC;
         await drawBars(simCanvas.width, simCanvas.height);
     }

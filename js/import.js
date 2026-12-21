@@ -8,6 +8,7 @@
         'js/core/helper.js',
         'js/core/console.js',
         'js/core/slider.js',
+        'js/core/comparer.js',
         
         'js/algorithms/bubble.js',
         'js/algorithms/cocktail.js',
@@ -18,7 +19,8 @@
         'js/algorithms/quick.js',
         'js/algorithms/heap.js',
         'js/algorithms/bogo.js',
-        'js/algorithms/advBogo.js'
+        'js/algorithms/advBogo.js',
+        'js/algorithms/intro.js'
         
     ];
     const target = document.head || document.documentElement;

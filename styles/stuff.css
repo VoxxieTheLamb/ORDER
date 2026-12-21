@@ -1,0 +1,66 @@
+.hidden { display: none !important; }
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 18, 26, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    font-family: 'Cascadia Code', monospace;
+}
+
+.modal-content {
+    background: #171B26;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    color: #e2e8f0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: #0F121A;
+    border-bottom: 1px solid #2E374D;
+    border-radius: 8px 8px 0 0;
+}
+
+.modal-header h3 { margin: 0; font-size: 15px; color: #38bdf8; }
+
+.modal-btn {
+    background: #1E2433;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.modal-btn:hover { background: #2E374D; color: #fff; }
+
+.modal-body { padding: 16px; overflow-y: auto; }
+
+#compareTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+#compareTable th, #compareTable td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #2E374D;
+}
+
+#compareTable th { color: #94a3b8; background: #1E2433; }
+.best-metric { color: #4ade80; font-weight: bold; }

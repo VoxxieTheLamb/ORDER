@@ -15,11 +15,16 @@
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
 
+* v0.9.0
+	* Added IntroSort (Only sort this Update because it's tuff like that).
+	* Added Comparison Tracker.
+	* Added JSON statistics export and import.
+
 * v0.8.0
     * Added Heap Sort, Bogo Sort, and Advanced Bogo Sort.
     * Fixed Quick Sort and Double Selection Sort stopping bugs.
     * Discovered an alarming amount of luck.
-	
+
 * v0.7.0
     * Added Insertion, Quick, and Shell Sort.
     * Overhauled the console with categorized logging.
