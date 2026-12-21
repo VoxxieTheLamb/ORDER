@@ -25,7 +25,7 @@ async function doubleSelectionSort(array){
             maxIdx = minIdx;
         }
         await swap(array, maxIdx, array.length - j - 1);
-        
+         if(!checkSort()) return;
     }
     await endSort(array);
     return;

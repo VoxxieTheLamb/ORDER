@@ -3,7 +3,7 @@
         'js/utilities/loader.js', // NOTE FOR FUTURE VOXXIE: Keep this on top, this loads all 'dependencies' for the rest of the application
         'js/utilities/resizer.js', // NOTE: This should only load once, it handles resizing both canvases to the correct dimensions
         'js/utilities/phoneHandler.js',
-
+        
         'js/core/barCreator.js',
         'js/core/helper.js',
         'js/core/console.js',
@@ -15,7 +15,10 @@
         'js/algorithms/doubleSelection.js',
         'js/algorithms/insertion.js',
         'js/algorithms/shell.js',
-        'js/algorithms/quick.js'
+        'js/algorithms/quick.js',
+        'js/algorithms/heap.js',
+        'js/algorithms/bogo.js',
+        'js/algorithms/advBogo.js'
         
     ];
     const target = document.head || document.documentElement;

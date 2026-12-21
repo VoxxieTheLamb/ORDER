@@ -33,22 +33,33 @@ const sortAlgorithms = {
     doubleSelection: "doubleSelectionSort",
     insertion: "insertionSort",
     shell: "shellSort",
-    quick: "quickSort"
+    quick: "quickSort",
+    heap: "heapSort",
+    bogo: "bogoSort",
+    advancedBogo: "advancedBogoSort"
 };
 
 window.sorters = new Proxy(sortAlgorithms, {
     get(target, prop) {
         const key = toCamelCase(String(prop));
+        const isDefault = !(key in target);
         const fnName = target[key] || "bubbleSort";
         const sortFn = window[fnName] || window.bubbleSort;
 
         return (event) => {
             if (event === 'start') {
+                if (isDefault) {
+                    consoles.error(`Algorithm "${String(prop)}" not found. Defaulting to bubbleSort.`);
+                } else if (typeof window[fnName] !== 'function') {
+                    consoles.error(`Algorithm "${fnName}" is not loaded yet! Defaulting to bubbleSort.`);
+                }
+
                 if (typeof sortFn === 'function') {
                     sortFn(barArray);
                     consoles.system(`Sorting engine started. Sort: ${window.currentSort} Sort.`);
+                } else {
+                    consoles.error(`Default algorithm bubbleSort is not loaded yet!`);
                 }
-                else consoles.error(`Algorithm ${fnName} is not loaded yet!`);
             } else {
                 stopSort();
             }
