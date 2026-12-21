@@ -4,7 +4,7 @@
 
 ### OFFICIAL CHANGELOG FOR PROJECT: ORDER
 
-#### CURRENTLY IN VERSION: 0.6.0
+#### CURRENTLY IN VERSION: 1.0.1
 
 ## ==================================
 
@@ -14,6 +14,10 @@
 * 0.0.x (Patch): Bugfixes, emergency fixes, and minor tweaks.
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
+
+* v1.0.1
+	* Fixed Major bug where Sounds break
+	* Fixed Version of Changelog
 
 * v1.0.0
 	* Added Sounds
