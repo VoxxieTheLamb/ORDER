@@ -20,6 +20,7 @@ async function swap(array, a, b){
     let valB = getObject(array, b);
     setObject(array, a, valB);
     setObject(array, b, valA);
+    sendSwap();
     await drawBars(simCanvas.width, simCanvas.height);
 }
 async function swapS(array, a, b){
@@ -27,17 +28,18 @@ async function swapS(array, a, b){
     let valB = getObject(array, b);
     setObject(array, a, valB);
     setObject(array, b, valA);
+    sendSwap();
     await drawBars(simCanvas.width, simCanvas.height);
 }
-function stopSort(){
-    window.isSorting = false;
-}
-function checkSort(){
-    if(window.isSorting) return true;
-    else {
-        consoles.system("Sorting engine stopped.")
-        return false;
+function stopSort() {
+    if (window.isSorting) {
+        window.isSorting = false;
+        consoles.system("Sorting engine stopped.");
     }
+}
+
+function checkSort() {
+    return Boolean(window.isSorting);
 }
 async function shuffle(array){
     for(let j = array.length - 1; j > 0; j--){

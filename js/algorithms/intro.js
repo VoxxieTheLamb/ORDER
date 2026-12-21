@@ -1,15 +1,14 @@
 async function introSort(array) {
-    console.count("introSort invoked");
     if (array.length <= 1) {
         await endSort(array);
         return;
     }
-    const depthLimit = 2 * Math.floor(Math.log2(array.length)) ;
+    const depthLimit = 2 * Math.floor(Math.log2(array.length));
+    consoles.info(`IntroSort started. Max recursion depth: ${depthLimit}.`);
     await quickSortStartHelper(array, 0, array.length - 1, 0, depthLimit);
     if (!checkSort()) return;
     await endSort(array);
 }
-
 
 async function medianOfThree(array, lower, upper) {
     let mid = lower + Math.floor((upper - lower) / 2);

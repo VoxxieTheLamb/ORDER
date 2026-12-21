@@ -23,7 +23,8 @@ window.MAINTENANCE_MODE = true;
 window.isSorting = false;
 window.currentSort = null;
 window.chosenSort = sortSelect.value || ""; // Stays "" until user picks an option
-
+window.sfxVol = 1;
+window.sfxOn = true;
 const toCamelCase = (str) => str ? str[0].toLowerCase() + str.slice(1) : "";
 
 const sortAlgorithms = {

@@ -3,6 +3,8 @@
         'js/utilities/loader.js', // NOTE FOR FUTURE VOXXIE: Keep this on top, this loads all 'dependencies' for the rest of the application
         'js/utilities/resizer.js', // NOTE: This should only load once, it handles resizing both canvases to the correct dimensions
         'js/utilities/phoneHandler.js',
+        'js/utilities/sound.js',
+        'js/utilities/settings.js',
         
         'js/core/barCreator.js',
         'js/core/helper.js',

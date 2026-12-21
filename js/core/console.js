@@ -23,11 +23,11 @@ function getCardHeight(msg, boxWidth) {
 const baseConsoles = {
     messages: [],
     log(msg = "null", isBenchmark = false) { console.log(msg); },
-    warn(msg = "null", isBenchmark = false) { console.warn(msg); },
-    error(msg = "null", isBenchmark = false) { console.error(msg); },
-    info(msg = "null", isBenchmark = false) { console.log(msg); },
-    success(msg = "null", isBenchmark = false) { console.log(msg); },
-    system(msg = "null", isBenchmark = false) { console.log(msg); },
+    warn(msg = "null", isBenchmark = false) { console.warn(msg); sendWarn(); },
+    error(msg = "null", isBenchmark = false) { console.error(msg); sendError(); },
+    info(msg = "null", isBenchmark = false) { console.log(msg); sendInfo(); },
+    success(msg = "null", isBenchmark = false) { console.log(msg); sendComplete();},
+    system(msg = "null", isBenchmark = false) { console.log(msg); sendSys();},
     clear() {
         this.messages.length = 0;
         scrollOffset = 0;
@@ -89,13 +89,15 @@ function clampScrollOffset() {
     scrollOffset = Math.max(0, Math.min(maxScrollOffset, scrollOffset));
 }
 function drawConsoleBox() {
+    const theme = window.getThemeColors();
+    
     cctx.clearRect(0, 0, consoleCanvas.width, consoleCanvas.height);
     
-    cctx.fillStyle = "#171B26";
+    cctx.fillStyle = theme.surface;
     cctx.fillRect(0, 0, consoleCanvas.width, consoleCanvas.height);
     
     const headerHeight = 30;
-    cctx.fillStyle = "#0F121A";
+    cctx.fillStyle = theme.bg;
     cctx.fillRect(0, 0, consoleCanvas.width, headerHeight);
     
     const dotColors = ["#f87171", "#facc15", "#4ade80"];
@@ -319,7 +321,7 @@ async function readAllSorts() {
     if (!window.sessionSolves[sortName]) {
         window.sessionSolves[sortName] = [];
     }
-
+    
     const run = {
         bars: window.bars,
         reads: window.readCount,
@@ -327,19 +329,19 @@ async function readAllSorts() {
         total: window.readCount + window.writeCount,
         delay: window.delay
     };
-
+    
     window.sessionSolves[sortName].push(run);
-
+    
     const totalRuns = Object.values(window.sessionSolves).reduce((acc, arr) => acc + arr.length, 0);
     statsBtn.innerText = `Sort Averages (${totalRuns})`;
-
+    
     const totals = window.sessionSolves[sortName].map(r => r.total);
     const mo3 = getRollingAverage(totals, 3) ?? "—";
     const mo5 = getRollingAverage(totals, 5) ?? "—";
     const mo12 = getRollingAverage(totals, 12) ?? "—";
-
+    
     renderStatsModal();
-
+    
     consoles.success(
         `Sort: ${sortName} (#${totals.length})\nBar Count: ${run.bars}\nReads: ${run.reads} | Writes: ${run.writes}\nTotal Ops: ${run.total}\nMo3: ${mo3} | Mo5: ${mo5} | Mo12: ${mo12}`,
         true

@@ -15,6 +15,12 @@
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
 
+* v1.0.0
+	* Added Sounds
+	* Added Themes
+	* Added Styles
+	* Added Settings
+
 * v0.9.0
 	* Added IntroSort (Only sort this Update because it's tuff like that).
 	* Added Comparison Tracker.

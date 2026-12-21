@@ -11,7 +11,15 @@
     <link rel="stylesheet" href="styles/buttons.css">
     <link rel="stylesheet" href="styles/slider.css">
     <link rel="stylesheet" href="styles/stuff.css">
+    <link rel="stylesheet" href="styles/settings.css">
     <script src="js/import.js" defer></script>
+    <script>
+        (function () {
+            const t = localStorage.getItem('selected-theme') || 'system';
+            const r = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+            document.documentElement.setAttribute('data-theme', r);
+        })();
+    </script>
 </head>
 <body>
     <section class="center">
@@ -51,7 +59,7 @@
         </div>
         <input
         class="slider-sleek"
-        id="volume-slider"
+        id="delaySlider"
         type="range"
         min="1"
         max="500"
@@ -81,9 +89,150 @@
         window.bars = this.value;
         "
         />
+        <div class="slider-sleek-header">
+            <label class="slider-sleek-label" for="delay-setting">Sfx Volume</label>
+            <output class="slider-sleek-value" id="vol">100%</output>
+        </div>
+        <input
+        class="slider-sleek"
+        id="volume-slider"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="65"
+        style="--fill: 65%"
+        oninput="
+        this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
+        document.getElementById('vol').textContent = Math.round(this.value * 100) + '%';
+        window.sfxVol = this.value;
+        "
+        />
     </div>
+    
     <button id="sortBtn" class="btn-sleek">Sort!</button>
 </section>
+<div class="settings-wrapper">
+    <button id="settingsBtn" class="settings-btn" aria-label="Settings" aria-expanded="false">
+        <svg class="gear-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Settings</span>
+    </button>
+    
+    <div id="settingsMenu" class="settings-menu" hidden>
+        <a href="#theme-system" data-theme="system">System Default</a>
+        
+        <div class="submenu-wrapper">
+            <button type="button" id="lightThemesBtn" class="submenu-trigger" aria-expanded="false">
+                <span>Light Themes</span>
+                <span class="arrow">▸</span>
+            </button>
+            <div class="submenu" hidden>
+                <a href="#theme-light" data-theme="light">Light</a>
+                <a href="#theme-github-light" data-theme="github-light">GitHub Light</a>
+                <a href="#theme-paper" data-theme="paper">Paper</a>
+                <a href="#theme-vanilla" data-theme="vanilla">Vanilla</a>
+                <a href="#theme-rose-quartz" data-theme="rose-quartz">Rose Quartz</a>
+                <a href="#theme-arctic" data-theme="arctic">Arctic</a>
+                <a href="#theme-solarized-light" data-theme="solarized-light">Solarized Light</a>
+                <a href="#theme-sepia" data-theme="sepia">Sepia</a>
+                <a href="#theme-catppuccin-latte" data-theme="catppuccin-latte">Catppuccin Latte</a>
+                <a href="#theme-ayu-light" data-theme="ayu-light">Ayu Light</a>
+                <a href="#theme-mint-breeze" data-theme="mint-breeze">Mint Breeze</a>
+                <a href="#theme-lavender-mist" data-theme="lavender-mist">Lavender Mist</a>
+            </div>
+        </div>
+        
+        <div class="submenu-wrapper">
+            <button type="button" id="darkThemesBtn" class="submenu-trigger" aria-expanded="false">
+                <span>Dark Themes</span>
+                <span class="arrow">▸</span>
+            </button>
+            <div class="submenu" hidden>
+                <a href="#theme-dark" data-theme="dark">Dark</a>
+                <a href="#theme-gruvbox" data-theme="gruvbox">Gruvbox</a>
+                <a href="#theme-one-dark" data-theme="one-dark">One Dark</a>
+                <a href="#theme-ayu-dark" data-theme="ayu-dark">Ayu Dark</a>
+                <a href="#theme-synthwave-84" data-theme="synthwave-84">Synthwave '84</a>
+                <a href="#theme-everforest" data-theme="everforest">Everforest</a>
+                <a href="#theme-material-dark" data-theme="material-dark">Material Dark</a>
+                <a href="#theme-amoled-black" data-theme="amoled-black">AMOLED Black</a>
+                <a href="#theme-cyberpunk" data-theme="cyberpunk">Cyberpunk</a>
+                <a href="#theme-matrix" data-theme="matrix">Matrix</a>
+                <a href="#theme-oled-crimson" data-theme="oled-crimson">OLED Crimson</a>
+                <a href="#theme-dracula" data-theme="dracula">Dracula</a>
+                <a href="#theme-nord" data-theme="nord">Nord</a>
+                <a href="#theme-tokyo-night" data-theme="tokyo-night">Tokyo Night</a>
+                <a href="#theme-monokai" data-theme="monokai">Monokai</a>
+                <a href="#theme-catppuccin-mocha" data-theme="catppuccin-mocha">Catppuccin Mocha</a>
+                <a href="#theme-rose-pine" data-theme="rose-pine">Rosé Pine</a>
+                <a href="#theme-kanagawa" data-theme="kanagawa">Kanagawa</a>
+            </div>
+        </div>
+        
+        <div class="submenu-wrapper">
+            <button type="button" id="orderThemesBtn" class="submenu-trigger" aria-expanded="false">
+                <span>Order Themes</span>
+                <span class="arrow">▸</span>
+            </button>
+            <div class="submenu" hidden>
+                <a href="#theme-order-classic" data-theme="order-classic">ORDER Classic</a>
+                <a href="#theme-order-neon" data-theme="order-neon">ORDER Neon</a>
+                <a href="#theme-order-terminal" data-theme="order-terminal">ORDER Terminal</a>
+                <a href="#theme-order-void" data-theme="order-void">ORDER Void</a>
+                <a href="#theme-order-aurora" data-theme="order-aurora">ORDER Aurora</a>
+                <a href="#theme-order-retro" data-theme="order-retro">ORDER Retro</a>
+                <a href="#theme-order-plasma" data-theme="order-plasma">ORDER Plasma</a>
+                <a href="#theme-order-eclipse" data-theme="order-eclipse">ORDER Eclipse</a>
+                <a href="#theme-order-cyber" data-theme="order-cyber">ORDER Cyber</a>
+                <a href="#theme-order-prism" data-theme="order-prism">ORDER Prism</a>
+                <a href="#theme-order-stealth" data-theme="order-stealth">ORDER Stealth</a>
+            </div>
+        </div>
+        
+        <hr>
+        <div class="submenu-wrapper">
+            <button type="button" id="stylesBtn" class="submenu-trigger" aria-expanded="false">
+                <span>Styles</span>
+                <span class="arrow">▸</span>
+            </button>
+            <div class="submenu" hidden>
+                <a href="#style-bars" data-style="bars">Bars</a>
+                <a href="#style-dots" data-style="dots">Dots</a>
+                <a href="#style-radial" data-style="radial">Radial</a>
+                <a href="#style-circular-dots" data-style="circular-dots">Circular Dots</a>
+                <a href="#style-spiral" data-style="spiral">Disparity Spiral</a>
+                <a href="#style-disparity-chords" data-style="disparity-chords">Disparity Chords</a>
+                <a href="#style-polar-rose" data-style="polar-rose">Polar Rose</a>
+                <a href="#style-vortex" data-style="vortex">Vortex Swirl</a>
+                <a href="#style-mirrored" data-style="mirrored">Mirrored</a>
+                <a href="#style-pyramid" data-style="pyramid">Pyramid</a>
+                <a href="#style-equalizer" data-style="equalizer">Equalizer Blocks</a>
+                <a href="#style-tiles" data-style="tiles">Tiles</a>
+                <a href="#style-lines" data-style="lines">Lines</a>
+                <a href="#style-wave" data-style="wave">Wave</a>
+                <a href="#style-gradient" data-style="gradient">Gradient</a>
+                <a href="#style-3d-blocks" data-style="3d-blocks">3D Blocks</a>
+                <a href="#style-hoops" data-style="hoops">Concentric Hoops</a>
+                <a href="#style-dna" data-style="dna">Double Helix</a>
+                <a href="#style-neon-beams" data-style="neon-beams">Neon Beams</a>
+                <a href="#style-floating-caps" data-style="floating-caps">Floating Caps</a>
+                <a href="#style-pendulum" data-style="pendulum">Pendulum Dots</a>
+                <a href="#style-horizon" data-style="horizon">Horizon Mesh</a>
+                <a href="#style-radar" data-style="radar">Radar Sweep</a>
+                <a href="#style-spectrum" data-style="spectrum">Color Spectrum</a>
+            </div>
+        </div>
+        
+        <a href="#others">More</a>
+        <hr>
+        <a href="#exit" class="danger">End</a>
+    </div>
+</div>
+
+
 <canvas id="simulationCanvas"></canvas>
 <div id="order-mobile-overlay" aria-hidden="true">
     <div class="mobile-card">
