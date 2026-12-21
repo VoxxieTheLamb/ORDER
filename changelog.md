@@ -15,6 +15,12 @@
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
 
+* v0.7.0
+    * Added Insertion, Quick, and Shell Sort.
+    * Overhauled the console with categorized logging.
+    * Fixed a longstanding bar slider bug.
+    * Optimized existing functions.
+	
 * v0.6.0
 	* Added cocktail, double selection, and selection sorts
 	* Replaced sorter identifier with a Proxy-based sorter

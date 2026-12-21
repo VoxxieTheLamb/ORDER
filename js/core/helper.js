@@ -27,7 +27,7 @@ function stopSort(){
 function checkSort(){
     if(window.isSorting) return true;
     else {
-        consoles.log("Sort Stopped!")
+        consoles.system("Sorting engine stopped.")
         return false;
     }
 }
@@ -49,35 +49,17 @@ function highlightCurrentBar(bar){
     bar.tempC = bar.color;
     bar.color = "#00ff00";
 }
-async function endSort(array){
-    let waveWidth = Math.ceil(array.length * 0.2);
-    for(let idx = 0; idx < array.length; idx++){
-        highlightCurrentBar(array[idx]);
-        if(idx - waveWidth >= 0) returnCurrentBar(array[idx - waveWidth]);
-        await drawBars(simCanvas.width, simCanvas.height);
-    }
-    for(waveWidth; waveWidth !== 0; waveWidth--){
-        returnCurrentBar(array[array.length - waveWidth]);
-        await drawBars(simCanvas.width, simCanvas.height);
-    }
-    for(let idx = 0; idx < array.length; idx++){
-        highlightCurrentBar(array[idx]);
-    }
-    await drawBars(simCanvas.width, simCanvas.height);
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    for(let idx = 0; idx < array.length; idx++){
-        returnCurrentBar(array[idx]);
-    }
-    await drawBars(simCanvas.width, simCanvas.height);
-    consoles.log(`Sort: ${window.currentSort}`);
-    consoles.log(`Reads: ${window.readCount}`);
-    consoles.log(`Writes: ${window.writeCount}`);
-    window.readCount = 0;
-    window.writeCount = 0;
-    window.sort++;
-    sortBtn.innerText = "Sort!";
-    window.isSorting = false;
-}
+
 function returnCurrentBar(bar){
     bar.color = bar.tempC;
+}
+function average(numbers) {
+  if (numbers.length === 0) return 0; // Prevents dividing by zero
+  
+  let sum = 0;
+  for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+  }
+  
+  return sum / numbers.length;
 }

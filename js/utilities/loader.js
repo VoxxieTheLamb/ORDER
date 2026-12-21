@@ -2,6 +2,7 @@ window.simCanvas = document.getElementById('simulationCanvas');
 window.shuffleBtn = document.getElementById('shuffleBtn');
 window.delaySlider = document.getElementById('delay');
 window.barSlider = document.getElementById('bars');
+window.barSliders = document.getElementById('barSlider');
 window.sortSelect = document.getElementById("sortSelect");
 window.consoleCanvas = document.getElementById('consoleCanvas');
 window.sortBtn = document.getElementById('sortBtn');
@@ -31,7 +32,8 @@ const sortAlgorithms = {
     selection: "selectionSort",
     doubleSelection: "doubleSelectionSort",
     insertion: "insertionSort",
-    shell: "shellSort"
+    shell: "shellSort",
+    quick: "quickSort"
 };
 
 window.sorters = new Proxy(sortAlgorithms, {
@@ -42,7 +44,10 @@ window.sorters = new Proxy(sortAlgorithms, {
 
         return (event) => {
             if (event === 'start') {
-                if (typeof sortFn === 'function') sortFn(barArray);
+                if (typeof sortFn === 'function') {
+                    sortFn(barArray);
+                    consoles.system(`Sorting engine started. Sort: ${window.currentSort} Sort.`);
+                }
                 else consoles.error(`Algorithm ${fnName} is not loaded yet!`);
             } else {
                 stopSort();

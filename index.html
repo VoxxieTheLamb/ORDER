@@ -28,64 +28,67 @@
                 <option value="Selection">Selection</option>
                 <option value="DoubleSelection">DoubleSelection</option>
                 <option value="Insertion">Insertion</option>
+                <option value="Shell">Shell</option>
+                <option value="Quick">Quick</option>
             </select>
-        </div>
-        <div class="slider-sleek-wrap">
-            <div class="slider-sleek-header">
-                <label class="slider-sleek-label" for="delay-setting">Delay (in Milliseconds)</label>
-                <output class="slider-sleek-value" id="delay">65ms</output>
-            </div>
-            <input
-            class="slider-sleek"
-            id="volume-slider"
-            type="range"
-            min="1"
-            max="500"
-            value="65"
-            style="--fill: 65%"
-            oninput="
-            this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
-            document.getElementById('delay').textContent = this.value + 'ms';
-            window.delay = this.value;
-            "
-            />
-            <div class="slider-sleek-header">
-                <label class="slider-sleek-label" for="delay-setting">Bar Amount</label>
-                <output class="slider-sleek-value" id="bars">65 bars</output>
-            </div>
-            <input
-            class="slider-sleek"
-            id="volume-slider"
-            type="range"
-            min="5"
-            max="500"
-            value="65"
-            style="--fill: 65%"
-            oninput="
-            this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
-            document.getElementById('bars').textContent = this.value + ' bars';
-            window.bars = this.value;
-            "
-            />
-        </div>
-        <button id="sortBtn" class="btn-sleek">Sort!</button>
-    </section>
-    <canvas id="simulationCanvas"></canvas>
-    <div id="order-mobile-overlay" aria-hidden="true">
-        <div class="mobile-card">
-            <div class="mobile-badge">
-                📊 O R D E R 📊
-            </div>
-            <h1 class="mobile-title">
-                Phone Detected!
-            </h1>
-            <p class="mobile-desc">
-                We've noticed your device is a <strong>phone,</strong> and ORDER is built for desktops, laptops, and tablets! To proceed, click "Continue" Below.
-            </p>
-            <button class="mobile-schedule" id="button-mobile">
-                📅 <strong>Continue</strong>
-            </button>
-        </div>
+        </select>
     </div>
+    <div class="slider-sleek-wrap">
+        <div class="slider-sleek-header">
+            <label class="slider-sleek-label" for="delay-setting">Delay (in Milliseconds)</label>
+            <output class="slider-sleek-value" id="delay">65ms</output>
+        </div>
+        <input
+        class="slider-sleek"
+        id="volume-slider"
+        type="range"
+        min="1"
+        max="500"
+        value="65"
+        style="--fill: 65%"
+        oninput="
+        this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
+        document.getElementById('delay').textContent = this.value + 'ms';
+        window.delay = this.value;
+        "
+        />
+        <div class="slider-sleek-header">
+            <label class="slider-sleek-label" for="delay-setting">Bar Amount</label>
+            <output class="slider-sleek-value" id="bars">65 bars</output>
+        </div>
+        <input
+        class="slider-sleek"
+        id="barSlider"
+        type="range"
+        min="5"
+        max="500"
+        value="65"
+        style="--fill: 65%"
+        oninput="
+        this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
+        document.getElementById('bars').textContent = this.value + ' bars';
+        window.bars = this.value;
+        "
+        />
+    </div>
+    <button id="sortBtn" class="btn-sleek">Sort!</button>
+</section>
+<canvas id="simulationCanvas"></canvas>
+<div id="order-mobile-overlay" aria-hidden="true">
+    <div class="mobile-card">
+        <div class="mobile-badge">
+            📊 O R D E R 📊
+        </div>
+        <h1 class="mobile-title">
+            Phone Detected!
+        </h1>
+        <p class="mobile-desc">
+            We've noticed your device is a <strong>phone,</strong> and ORDER is built for desktops, laptops, and tablets! To proceed, click "Continue" Below.
+        </p>
+        <button class="mobile-schedule" id="button-mobile">
+            📅 <strong>Continue</strong>
+        </button>
+    </div>
+</div>
 </body>
 </html>

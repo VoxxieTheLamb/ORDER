@@ -17,7 +17,7 @@ async function drawBars(canvasWidth, canvasHeight){
         const barHeight = ((bar.height / 100) * canvasHeight);
         sctx.beginPath();
         sctx.fillStyle = bar.color;
-        sctx.roundRect((barWidth * i) + (gap * i), simCanvasBottom - barHeight, barWidth, barHeight, 2);
+        sctx.roundRect((barWidth * i) + (gap * i), canvasHeight - barHeight, barWidth, barHeight, 2);
         sctx.fill();
     }
     await new Promise(resolve => setTimeout(resolve, window.delay));

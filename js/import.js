@@ -12,7 +12,10 @@
         'js/algorithms/bubble.js',
         'js/algorithms/cocktail.js',
         'js/algorithms/selection.js',
-        'js/algorithms/doubleSelection.js'
+        'js/algorithms/doubleSelection.js',
+        'js/algorithms/insertion.js',
+        'js/algorithms/shell.js',
+        'js/algorithms/quick.js'
         
     ];
     const target = document.head || document.documentElement;

@@ -1,80 +1,323 @@
 let height = 12;
 let scrollOffset = 0;
-const visibleMsgs = Math.floor(consoleCanvas.height / (height + 2));
+let maxScrollOffset = 0;
+const clearBtnRect = { x: 0, y: 5, width: 48, height: 20 };
+function formatMessageBox(msg) {
+    const heading = `${msg.time} [${msg.type.toUpperCase()}]`;
+    if (msg.isBenchmark && !String(msg.msg).includes("\n")) {
+        return {
+            heading,
+            body: `Sort: ${msg.sort}\nBar Count: ${msg.bars}\nReads: ${msg.reads}\nWrites: ${msg.writes}\nDelay: ${msg.delay}ms`
+        };
+    }
+    return { heading, body: String(msg.msg) };
+}
+function getCardHeight(msg, boxWidth) {
+    cctx.font = `${height}px 'Cascadia Code', monospace`;
+    const { body } = formatMessageBox(msg);
+    const wrappedLines = wrapCanvasText(cctx, body, boxWidth - 28);
+    const headingHeight = height + 6;
+    const lineHeight = height + 4;
+    return headingHeight + (wrappedLines.length * lineHeight) + 16;
+}
 const baseConsoles = {
     messages: [],
-    log(msg = "null") {
-        console.log(msg);
-    },
-    warn(msg = "null") {
-        console.warn(msg);
-    },
-    error(msg = "null") {
-        console.error(msg);
-    },
-    info(msg = "null") {
-        console.log(msg);
-    },
+    log(msg = "null", isBenchmark = false) { console.log(msg); },
+    warn(msg = "null", isBenchmark = false) { console.warn(msg); },
+    error(msg = "null", isBenchmark = false) { console.error(msg); },
+    info(msg = "null", isBenchmark = false) { console.log(msg); },
+    success(msg = "null", isBenchmark = false) { console.log(msg); },
+    system(msg = "null", isBenchmark = false) { console.log(msg); },
     clear() {
         this.messages.length = 0;
-        cctx.clearRect(0, 0, consoleCanvas.width, consoleCanvas.height);
+        scrollOffset = 0;
+        maxScrollOffset = 0;
         drawConsoleBox();
     }
 };
-
 const consoles = new Proxy(baseConsoles, {
     get(target, prop, receiver) {
         const value = Reflect.get(target, prop, receiver);
         if (typeof value === "function" && prop !== "clear") {
             return (...args) => {
-                const msg = args.length ? args.join(" ") : "null";
+                const msg = args[0] ?? "null";
+                const isBenchmark = args[1] ?? false;
+                const wasAtBottom = scrollOffset >= maxScrollOffset;
                 target.messages.push({
                     type: prop,
                     msg,
-                    time: new Date().toISOString()
+                    isBenchmark,
+                    time: new Date().toLocaleTimeString(),
+                    reads: window.readCount,
+                    writes: window.writeCount,
+                    sort: window.currentSort,
+                    bars: window.bars,
+                    delay: window.delay
                 });
+                if (wasAtBottom) {
+                    scrollOffset = target.messages.length - 1;
+                }
+                scrollOffset = Math.max(0, target.messages.length - 1);
+                clampScrollOffset();
                 drawConsoleBox();
+                
                 return value.apply(target, args);
             };
         }
         return value;
     }
 });
-function drawConsoleBox(){
+function clampScrollOffset() {
+    const headerHeight = 30;
+    const padding = 12;
+    const cardMargin = 10;
+    const scrollbarSpace = 10;
+    const boxWidth = consoleCanvas.width - padding * 2 - scrollbarSpace;
+    const availableHeight = consoleCanvas.height - headerHeight - padding;
+    
+    let usedHeight = 0;
+    let maxStartIndex = consoles.messages.length - 1;
+    
+    for (let i = consoles.messages.length - 1; i >= 0; i--) {
+        const h = getCardHeight(consoles.messages[i], boxWidth) + cardMargin;
+        if (usedHeight + h > availableHeight) break;
+        usedHeight += h;
+        maxStartIndex = i;
+    }
+    
+    maxScrollOffset = Math.max(0, maxStartIndex);
+    scrollOffset = Math.max(0, Math.min(maxScrollOffset, scrollOffset));
+}
+function drawConsoleBox() {
     cctx.clearRect(0, 0, consoleCanvas.width, consoleCanvas.height);
-    cctx.beginPath();
-    cctx.fillStyle = "#222222";
+    
+    cctx.fillStyle = "#171B26";
     cctx.fillRect(0, 0, consoleCanvas.width, consoleCanvas.height);
-    for(let j = 0; j < visibleMsgs; j++){
-        let msg = consoles.messages[scrollOffset + j]
-        if(!msg) continue;
-        cctx.font = `bold ${height}px Arial`;
-        const txtHeight = height + 2;
-        cctx.fillStyle = 
-        (msg.type === 'log') 
-        ? "#fff" 
-        : (msg.type === 'warn')
-        ? "#fbff00" 
-        :  (msg.type === 'error') 
-        ? "#ff0303"
-        : "#696969"
+    
+    const headerHeight = 30;
+    cctx.fillStyle = "#0F121A";
+    cctx.fillRect(0, 0, consoleCanvas.width, headerHeight);
+    
+    const dotColors = ["#f87171", "#facc15", "#4ade80"];
+    dotColors.forEach((color, idx) => {
+        cctx.beginPath();
+        cctx.arc(18 + idx * 18, headerHeight / 2, 5, 0, Math.PI * 2);
+        cctx.fillStyle = color;
+        cctx.fill();
+    });
+    
+    cctx.font = `12px 'Cascadia Code', monospace`;
+    cctx.fillStyle = "#64748b";
+    cctx.fillText("TERMINAL // CONSOLE_OUTPUT", 80, headerHeight / 2 + 4);
+    
+    clearBtnRect.x = consoleCanvas.width - clearBtnRect.width - 12;
+    cctx.fillStyle = "#1E2433";
+    cctx.strokeStyle = "#334155";
+    cctx.lineWidth = 1;
+    cctx.beginPath();
+    cctx.roundRect(clearBtnRect.x, clearBtnRect.y, clearBtnRect.width, clearBtnRect.height, 4);
+    cctx.fill();
+    cctx.stroke();
+    
+    cctx.font = `bold 11px 'Cascadia Code', monospace`;
+    cctx.fillStyle = "#94a3b8";
+    cctx.fillText("CLEAR", clearBtnRect.x + 8, clearBtnRect.y + 14);
+    
+    const padding = 12;
+    const cardMargin = 10;
+    const scrollbarSpace = 10;
+    const boxWidth = consoleCanvas.width - padding * 2 - scrollbarSpace;
+    const lineHeight = height + 4;
+    let currentY = headerHeight + padding;
+    
+    const colorMap = {
+        log: "#d4dce8",
+        warn: "#facc15",
+        error: "#f87171",
+        success: "#4ade80",
+        system: "#a78bfa"
+    };
+    
+    const keyColorMap = {
+        "Sort": "#c084fc",
+        "Bar Count": "#38bdf8",
+        "Reads": "#facc15",
+        "Writes": "#f87171",
+        "Delay": "#4ade80"
+    };
+    
+    let renderedCount = 0;
+    
+    for (let i = scrollOffset; i < consoles.messages.length; i++) {
+        const msg = consoles.messages[i];
+        if (!msg) continue;
         
-        cctx.fillText(msg.msg, 20, txtHeight * (j + 1));
+        const accentColor = colorMap[msg.type] || "#60a5fa";
+        const msgBox = formatMessageBox(msg);
+        
+        cctx.font = `${height}px 'Cascadia Code', monospace`;
+        const wrappedLines = wrapCanvasText(cctx, msgBox.body, boxWidth - 28);
+        
+        const headingHeight = height + 6;
+        const bodyHeight = wrappedLines.length * lineHeight;
+        const boxHeight = headingHeight + bodyHeight + 16;
+        
+        if (currentY + boxHeight > consoleCanvas.height) break;
+        renderedCount++;
+        
+        cctx.fillStyle = "#1E2433";
+        cctx.strokeStyle = "#2E374D";
+        cctx.lineWidth = 1;
+        cctx.beginPath();
+        cctx.roundRect(padding, currentY, boxWidth, boxHeight, 6);
+        cctx.fill();
+        cctx.stroke();
+        
+        cctx.fillStyle = accentColor;
+        cctx.beginPath();
+        cctx.roundRect(padding, currentY, 4, boxHeight, [6, 0, 0, 6]);
+        cctx.fill();
+        
+        cctx.font = `bold ${Math.max(11, height - 2)}px 'Cascadia Code', monospace`;
+        cctx.fillStyle = accentColor;
+        cctx.fillText(msgBox.heading, padding + 14, currentY + headingHeight);
+        
+        cctx.font = `${height}px 'Cascadia Code', monospace`;
+        wrappedLines.forEach((line, lineIndex) => {
+            const textY = currentY + headingHeight + 18 + lineIndex * lineHeight;
+            const colonIndex = line.indexOf(":");
+            
+            if (msg.isBenchmark && colonIndex !== -1) {
+                const key = line.slice(0, colonIndex);
+                const val = line.slice(colonIndex + 1);
+                const keyText = key + ":";
+                
+                cctx.fillStyle = "#94a3b8";
+                cctx.fillText(keyText, padding + 14, textY);
+                
+                const keyWidth = cctx.measureText(keyText).width;
+                cctx.fillStyle = keyColorMap[key.trim()] || "#38bdf8";
+                cctx.fillText(val, padding + 14 + keyWidth, textY);
+            } else {
+                cctx.fillStyle = "#e2e8f0";
+                cctx.fillText(line, padding + 14, textY);
+            }
+        });
+        
+        currentY += boxHeight + cardMargin;
+    }
+    
+    if (consoles.messages.length > 0 && maxScrollOffset > 0) {
+        const trackX = consoleCanvas.width - 10;
+        const trackY = headerHeight + 8;
+        const trackWidth = 4;
+        const trackHeight = consoleCanvas.height - headerHeight - 16;
+        
+        cctx.fillStyle = "#0F121A";
+        cctx.beginPath();
+        cctx.roundRect(trackX, trackY, trackWidth, trackHeight, 2);
+        cctx.fill();
+        
+        const visibleRatio = Math.max(0.12, Math.min(1, renderedCount / consoles.messages.length));
+        const thumbHeight = Math.max(24, trackHeight * visibleRatio);
+        const scrollProgress = scrollOffset / maxScrollOffset;
+        const thumbY = trackY + scrollProgress * (trackHeight - thumbHeight);
+        
+        cctx.fillStyle = "#475569";
+        cctx.beginPath();
+        cctx.roundRect(trackX, thumbY, trackWidth, thumbHeight, 2);
+        cctx.fill();
     }
 }
-document.addEventListener('wheel', (mouse) => {
-    if(mouse.deltaY < 0){
-        scrollOffset--;
-        drawConsoleBox();
-    } else {
-        scrollOffset++;
-        drawConsoleBox();
+function wrapCanvasText(ctx, text, maxWidth) {
+    const part = String(text).split("\n");
+    const lines = [];
+    for (const paragraph of part) {
+        const words = paragraph.trim().split(" ");
+        let currentLine = "";
+        for (let i = 0; i < words.length; i++) {
+            const word = words[i];
+            const testLine = currentLine ? currentLine + " " + word : word;
+            const width = ctx.measureText(testLine).width;
+            if (width < maxWidth) {
+                currentLine = testLine;
+            } else {
+                if (currentLine) lines.push(currentLine);
+                currentLine = word;
+            }
+        }
+        if (currentLine) lines.push(currentLine);
     }
-    scrollOffset = Math.max(
-        0, Math.min(
-            consoles.messages.length - visibleMsgs, scrollOffset
-        )
-    );
+    return lines;
+}
+consoleCanvas.addEventListener('wheel', (mouse) => {
+    mouse.preventDefault();
+    scrollOffset += mouse.deltaY < 0 ? -1 : 1;
+    clampScrollOffset();
+    drawConsoleBox();
+}, { passive: false });
+consoleCanvas.addEventListener('click', (mouse) => {
+    const rect = consoleCanvas.getBoundingClientRect();
+    const scaleX = consoleCanvas.width / rect.width;
+    const scaleY = consoleCanvas.height / rect.height;
+    const clickX = (mouse.clientX - rect.left) * scaleX;
+    const clickY = (mouse.clientY - rect.top) * scaleY;
+    
+    if (
+        clickX >= clearBtnRect.x &&
+        clickX <= clearBtnRect.x + clearBtnRect.width &&
+        clickY >= clearBtnRect.y &&
+        clickY <= clearBtnRect.y + clearBtnRect.height
+    ) {
+        consoles.clear();
+    }
 });
+consoleCanvas.addEventListener('mousemove', (mouse) => {
+    const rect = consoleCanvas.getBoundingClientRect();
+    const scaleX = consoleCanvas.width / rect.width;
+    const scaleY = consoleCanvas.height / rect.height;
+    const hoverX = (mouse.clientX - rect.left) * scaleX;
+    const hoverY = (mouse.clientY - rect.top) * scaleY;
+    
+    const overClear =
+    hoverX >= clearBtnRect.x &&
+    hoverX <= clearBtnRect.x + clearBtnRect.width &&
+    hoverY >= clearBtnRect.y &&
+    hoverY <= clearBtnRect.y + clearBtnRect.height;
+    consoleCanvas.style.cursor = overClear ? "pointer" : "default";
+});
+async function endSort(array) {
+    let waveWidth = Math.ceil(array.length * 0.2);
+    for (let idx = 0; idx < array.length; idx++) {
+        highlightCurrentBar(array[idx]);
+        if (idx - waveWidth >= 0) returnCurrentBar(array[idx - waveWidth]);
+        await drawBars(simCanvas.width, simCanvas.height);
+    }
+    for (waveWidth; waveWidth !== 0; waveWidth--) {
+        returnCurrentBar(array[array.length - waveWidth]);
+        await drawBars(simCanvas.width, simCanvas.height);
+    }
+    for (let idx = 0; idx < array.length; idx++) {
+        highlightCurrentBar(array[idx]);
+    }
+    await drawBars(simCanvas.width, simCanvas.height);
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    for (let idx = 0; idx < array.length; idx++) {
+        returnCurrentBar(array[idx]);
+    }
+    await drawBars(simCanvas.width, simCanvas.height);
+    readAllSorts();
+    window.readCount = 0;
+    window.writeCount = 0;
+    window.sort++;
+    sortBtn.innerText = "Sort!";
+    window.isSorting = false;
+}
+async function readAllSorts() {
+    consoles.success(
+        `Sort: ${window.currentSort}\nBar Count: ${window.bars}\nReads: ${window.readCount}\nWrites: ${window.writeCount}\nDelay: ${window.delay}ms`,
+        true
+    );
+}
 
-
+consoles.system("System Initialized.")
