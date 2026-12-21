@@ -4,7 +4,7 @@
 
 ### OFFICIAL CHANGELOG FOR PROJECT: ORDER
 
-#### CURRENTLY IN VERSION: 0.2.0
+#### CURRENTLY IN VERSION: 0.6.0
 
 ## ==================================
 
@@ -14,6 +14,12 @@
 * 0.0.x (Patch): Bugfixes, emergency fixes, and minor tweaks.
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
+
+* v0.6.0
+	* Added cocktail, double selection, and selection sorts
+	* Replaced sorter identifier with a Proxy-based sorter
+	* Updated Sort Button algorithm identification
+	* Added stop functionality to all sorting algorithms
 
 * v0.5.0
 	* Added bubbleSort()

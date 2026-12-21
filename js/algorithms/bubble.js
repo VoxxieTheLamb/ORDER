@@ -13,4 +13,5 @@ async function bubbleSort(array){
         }
     }
     await endSort(array);
+    if(!checkSort()) return;
 }

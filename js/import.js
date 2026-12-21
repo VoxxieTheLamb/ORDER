@@ -9,7 +9,10 @@
         'js/core/console.js',
         'js/core/slider.js',
         
-        'js/algorithms/bubble.js'
+        'js/algorithms/bubble.js',
+        'js/algorithms/cocktail.js',
+        'js/algorithms/selection.js',
+        'js/algorithms/doubleSelection.js'
         
     ];
     const target = document.head || document.documentElement;

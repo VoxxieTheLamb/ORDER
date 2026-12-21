@@ -18,8 +18,6 @@ async function resizeCanvas() {
   window.consoleCanvasBottom = consoleCanvas.height - 1;
   draw();
   await drawBars(simCanvas.width, simCanvas.height); 
-  console.log(simCanvas.width, simCanvas.height);
-  console.log(barArray.length, barAmount);
 }
 
 window.addEventListener('resize', resizeCanvas);

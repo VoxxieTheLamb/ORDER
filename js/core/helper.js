@@ -26,7 +26,10 @@ function stopSort(){
 }
 function checkSort(){
     if(window.isSorting) return true;
-    else return false;
+    else {
+        consoles.log("Sort Stopped!")
+        return false;
+    }
 }
 async function shuffle(array){
     for(let j = array.length - 1; j > 0; j--){
@@ -66,6 +69,14 @@ async function endSort(array){
         returnCurrentBar(array[idx]);
     }
     await drawBars(simCanvas.width, simCanvas.height);
+    consoles.log(`Sort: ${window.currentSort}`);
+    consoles.log(`Reads: ${window.readCount}`);
+    consoles.log(`Writes: ${window.writeCount}`);
+    window.readCount = 0;
+    window.writeCount = 0;
+    window.sort++;
+    sortBtn.innerText = "Sort!";
+    window.isSorting = false;
 }
 function returnCurrentBar(bar){
     bar.color = bar.tempC;

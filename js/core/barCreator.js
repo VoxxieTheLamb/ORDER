@@ -10,7 +10,6 @@ for(let idx = 0; idx < barAmount; idx++){
     barArray.push(bar);
 }
 async function drawBars(canvasWidth, canvasHeight){
-    console.log("Drawing bars...");
     sctx.clearRect(0, 0, simCanvas.width, simCanvas.height);
     for(let i = 0; i < barArray.length; i++){
         const bar = barArray[i]

@@ -21,10 +21,32 @@ window.sort = 0;
 window.MAINTENANCE_MODE = true;
 window.isSorting = false;
 window.currentSort = null;
-window.chosenSort = sortSelect.value;
-window.sorters = {
-    bubble(event){
-        if(event === 'start') bubbleSort(barArray);
-        else stopSort();
-    },
+window.chosenSort = sortSelect.value || ""; // Stays "" until user picks an option
+
+const toCamelCase = (str) => str ? str[0].toLowerCase() + str.slice(1) : "";
+
+const sortAlgorithms = {
+    bubble: "bubbleSort",
+    cocktail: "cocktailSort",
+    selection: "selectionSort",
+    doubleSelection: "doubleSelectionSort",
+    insertion: "insertionSort",
+    shell: "shellSort"
 };
+
+window.sorters = new Proxy(sortAlgorithms, {
+    get(target, prop) {
+        const key = toCamelCase(String(prop));
+        const fnName = target[key] || "bubbleSort";
+        const sortFn = window[fnName] || window.bubbleSort;
+
+        return (event) => {
+            if (event === 'start') {
+                if (typeof sortFn === 'function') sortFn(barArray);
+                else consoles.error(`Algorithm ${fnName} is not loaded yet!`);
+            } else {
+                stopSort();
+            }
+        };
+    }
+});
