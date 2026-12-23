@@ -90,6 +90,8 @@ function clampScrollOffset() {
 }
 function drawConsoleBox() {
     const theme = window.getThemeColors();
+    const isExperimental = Boolean(window.experimentalMode);
+    const expGlitchBurst = isExperimental && Math.random() > 0.85;
     
     cctx.clearRect(0, 0, consoleCanvas.width, consoleCanvas.height);
     
@@ -150,6 +152,11 @@ function drawConsoleBox() {
     
     let renderedCount = 0;
     
+    cctx.save();
+    if (expGlitchBurst) {
+        cctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 3);
+    }
+    
     for (let i = scrollOffset; i < consoles.messages.length; i++) {
         const msg = consoles.messages[i];
         if (!msg) continue;
@@ -168,7 +175,7 @@ function drawConsoleBox() {
         renderedCount++;
         
         cctx.fillStyle = "#1E2433";
-        cctx.strokeStyle = "#2E374D";
+        cctx.strokeStyle = expGlitchBurst ? "#7c3aed" : "#2E374D";
         cctx.lineWidth = 1;
         cctx.beginPath();
         cctx.roundRect(padding, currentY, boxWidth, boxHeight, 6);
@@ -181,6 +188,12 @@ function drawConsoleBox() {
         cctx.fill();
         
         cctx.font = `bold ${Math.max(11, height - 2)}px 'Cascadia Code', monospace`;
+        if (expGlitchBurst) {
+            cctx.fillStyle = "rgba(0, 240, 255, 0.7)";
+            cctx.fillText(msgBox.heading, padding + 12, currentY + headingHeight);
+            cctx.fillStyle = "rgba(255, 0, 128, 0.7)";
+            cctx.fillText(msgBox.heading, padding + 16, currentY + headingHeight);
+        }
         cctx.fillStyle = accentColor;
         cctx.fillText(msgBox.heading, padding + 14, currentY + headingHeight);
         
@@ -209,6 +222,8 @@ function drawConsoleBox() {
         currentY += boxHeight + cardMargin;
     }
     
+    cctx.restore();
+    
     if (consoles.messages.length > 0 && maxScrollOffset > 0) {
         const trackX = consoleCanvas.width - 10;
         const trackY = headerHeight + 8;
@@ -229,6 +244,78 @@ function drawConsoleBox() {
         cctx.beginPath();
         cctx.roundRect(trackX, thumbY, trackWidth, thumbHeight, 2);
         cctx.fill();
+    }
+    
+    if (isExperimental) {
+        cctx.save();
+        
+        if (expGlitchBurst) {
+            cctx.globalCompositeOperation = "lighter";
+            cctx.globalAlpha = 0.25;
+            cctx.drawImage(consoleCanvas, -3, 0);
+            cctx.drawImage(consoleCanvas, 3, 0);
+            cctx.globalAlpha = 1;
+            cctx.globalCompositeOperation = "source-over";
+            
+            const sliceCount = Math.floor(Math.random() * 4) + 2;
+            for (let i = 0; i < sliceCount; i++) {
+                const sliceY = headerHeight + Math.random() * (consoleCanvas.height - headerHeight - 16);
+                const sliceH = 4 + Math.random() * 12;
+                const shiftX = (Math.random() - 0.5) * 20;
+                cctx.drawImage(
+                    consoleCanvas,
+                    0,
+                    sliceY,
+                    consoleCanvas.width,
+                    sliceH,
+                    shiftX,
+                    sliceY,
+                    consoleCanvas.width,
+                    sliceH
+                );
+            }
+            for (let i = 0; i < 3; i++) {
+                cctx.fillStyle = Math.random() > 0.5 ? "rgba(0, 240, 255, 0.2)" : "rgba(210, 168, 255, 0.2)";
+                cctx.fillRect(
+                    Math.random() * consoleCanvas.width * 0.6,
+                    headerHeight + Math.random() * (consoleCanvas.height - headerHeight),
+                    50 + Math.random() * 140,
+                    2 + Math.random() * 2
+                );
+            }
+        }
+        cctx.fillStyle = "rgba(0, 0, 0, 0.14)";
+        for (let y = headerHeight; y < consoleCanvas.height; y += 4) {
+            cctx.fillRect(0, y, consoleCanvas.width, 1);
+        }
+        const badgeText = expGlitchBurst && Math.random() > 0.5 ? "EXP3R1M3NT4L M0D3" : "EXPERIMENTAL MODE";
+        cctx.font = "bold 11px 'Cascadia Code', monospace";
+        const textWidth = cctx.measureText(badgeText).width;
+        const padX = 8;
+        const badgeW = textWidth + padX * 2;
+        const badgeH = clearBtnRect.height;
+        const jitterX = expGlitchBurst ? (Math.random() - 0.5) * 4 : 0;
+        const jitterY = expGlitchBurst ? (Math.random() - 0.5) * 2 : 0;
+        const badgeX = clearBtnRect.x - badgeW - 8 + jitterX;
+        const badgeY = clearBtnRect.y + jitterY;
+        cctx.fillStyle = "#1E2433";
+        cctx.beginPath();
+        cctx.roundRect(badgeX, badgeY, badgeW, badgeH, 4);
+        cctx.fill();
+        cctx.lineWidth = 1;
+        cctx.strokeStyle = expGlitchBurst ? "rgba(0, 240, 255, 0.85)" : "rgba(210, 168, 255, 0.55)";
+        cctx.stroke();
+        const textX = badgeX + padX;
+        const textY = badgeY + 14;
+        if (expGlitchBurst) {
+            cctx.fillStyle = "rgba(0, 240, 255, 0.8)";
+            cctx.fillText(badgeText, textX - 2, textY);
+            cctx.fillStyle = "rgba(255, 0, 110, 0.8)";
+            cctx.fillText(badgeText, textX + 2, textY);
+        }
+        cctx.fillStyle = "#d2a8ff";
+        cctx.fillText(badgeText, textX, textY);
+        cctx.restore();
     }
 }
 function wrapCanvasText(ctx, text, maxWidth) {
@@ -252,6 +339,16 @@ function wrapCanvasText(ctx, text, maxWidth) {
     }
     return lines;
 }
+let wasExperimental = false;
+function animateConsoleBox() {
+    const isExperimental = Boolean(window.experimentalMode);
+    if (isExperimental || wasExperimental) {
+        drawConsoleBox();
+        wasExperimental = isExperimental;
+    }
+    requestAnimationFrame(animateConsoleBox);
+}
+animateConsoleBox();
 consoleCanvas.addEventListener('wheel', (mouse) => {
     mouse.preventDefault();
     scrollOffset += mouse.deltaY < 0 ? -1 : 1;

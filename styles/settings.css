@@ -771,3 +771,11 @@ canvas {
 .settings-menu a.active-style::after {
   content: " ✓";
 }
+
+.experimental-only {
+    display: none !important;
+}
+
+body.experimental-mode .experimental-only {
+    display: inline-flex !important;
+}

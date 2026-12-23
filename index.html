@@ -34,19 +34,24 @@
         <label for="duplicateSlider">
             Duplicate Groups: <span id="duplicateValue">Off (Unique)</span>
         </label>
-        <button class="split-popup-trigger btn-sleek" id="openSetupBtn" data-split-popup>Open Options</button>
+        <button class="split-popup-trigger btn-sleek experimental-only" id="openSetupBtn" data-split-popup>Open Options</button>
         <input type="range" id="duplicateSlider" min="0" max="20" value="1">
         <button id="statsBtn" class="btn-sleek">Sort Averages (0)</button>
         <div class="select-sleek-wrap">
             <select name="sorts" id="sortSelect" class="select-sleek">
                 <option value="" disabled selected>--Please choose an option--</option>
                 <option value="Bubble">Bubble Sort</option>
+                <option value="lBubble" class="experimental-only">Legacy Bubble Sort</option>
                 <option value="Cocktail">Cocktail Sort</option>
+                <option value="lCocktail" class="experimental-only">Legacy Cocktail Sort</option>
                 <option value="Selection">Selection Sort</option>
+                <option value="lSelection" class="experimental-only">Legacy Selection Sort</option>
                 <option value="DoubleSelection">DoubleSelection Sort</option>
                 <option value="Insertion">Insertion Sort</option>
+                <option value="lInsertion" class="experimental-only">Legacy Insertion Sort</option>
                 <option value="Shell">Shell Sort</option>
                 <option value="Quick">Quick Sort</option>
+                <option value="lQuick" class="experimental-only">Legacy "Quick" Sort</option>
                 <option value="Heap">Heap Sort</option>
                 <option value="Bogo">The Best Sort</option>
                 <option value="AdvancedBogo">The Smart Sort</option>
@@ -75,22 +80,27 @@
         "
         />
         <div class="slider-sleek-header">
-            <label class="slider-sleek-label" for="delay-setting">Bar Amount</label>
-            <output class="slider-sleek-value" id="bars">65 bars</output>
+            <label class="slider-sleek-label" for="barSlider">Bar Amount</label>
+            <div class="slider-sleek-value">
+                <input
+                type="number"
+                id="barInput"
+                class="bar-number-input"
+                min="1"
+                max="500"
+                value="65"
+                />
+                <span>bars</span>
+            </div>
         </div>
         <input
         class="slider-sleek"
         id="barSlider"
         type="range"
-        min="5"
+        min="1"
         max="500"
         value="65"
-        style="--fill: 65%"
-        oninput="
-        this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
-        document.getElementById('bars').textContent = this.value + ' bars';
-        window.bars = this.value;
-        "
+        style="--fill: 12.8256%"
         />
         <div class="slider-sleek-header">
             <label class="slider-sleek-label" for="delay-setting">Sfx Volume</label>

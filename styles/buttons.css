@@ -113,3 +113,37 @@
   background-color: #18181b;
   color: #fafafa;
 }
+
+.slider-sleek-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bar-number-input {
+    width: 3.2ch;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: inherit;
+    font: inherit;
+    text-align: right;
+    padding: 1px 3px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Hides spinner arrows in Chrome/Safari/Edge */
+.bar-number-input::-webkit-inner-spin-button,
+.bar-number-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.bar-number-input:hover,
+.bar-number-input:focus {
+    background: #1E2433;
+    border-color: #38bdf8;
+    outline: none;
+}

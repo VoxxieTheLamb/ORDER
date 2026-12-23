@@ -3,9 +3,11 @@ async function cocktailSort(array){
         for(let j = 0; j < (array.length - 1) - idx; j++){
             let a = array[j];
             let b = array[j + 1];
+            let aVal = getValue(array, j);
+            let bVal = getValue(array, j + 1);
             highlightCurrentBar(a);
             highlightCurrentBar(b);
-            if(a.height > b.height) await swap(array, j, j + 1);
+            if(aVal > bVal) await swap(array, j, j + 1);
             returnCurrentBar(a);
             returnCurrentBar(b);
             await drawBars(simCanvas.width, simCanvas.height);
@@ -14,9 +16,11 @@ async function cocktailSort(array){
         for(let k = (array.length - 1); k > 0 + idx; k--){
             let a = array[k];
             let b = array[k - 1];
+            let aVal = getValue(array, k);
+            let bVal = getValue(array, k - 1);
             highlightCurrentBar(a);
             highlightCurrentBar(b);
-            if(a.height < b.height) await swap(array, k, k - 1);
+            if(aVal < bVal) await swap(array, k, k - 1);
             returnCurrentBar(a);
             returnCurrentBar(b);
             await drawBars(simCanvas.width, simCanvas.height);

@@ -1,3 +1,4 @@
+// udk how EZ it is to modify window vars here
 window.simCanvas = document.getElementById('simulationCanvas');
 window.shuffleBtn = document.getElementById('shuffleBtn');
 window.delaySlider = document.getElementById('delay');
@@ -25,50 +26,11 @@ window.step = 1;
 window.MAINTENANCE_MODE = true;
 window.isSorting = false;
 window.currentSort = null;
+window.experimentalMode = false;
 window.chosenSort = sortSelect.value || ""; // Stays "" until user picks an option
 window.sfxVol = 1;
 window.sfxOn = true;
-window.stableState = undefined; // 0 for null, 1 for stable, 2 for unstable
-const toCamelCase = (str) => str ? str[0].toLowerCase() + str.slice(1) : "";
+window.stableState = undefined; // 0 for disabled, null for awaiting, 1 for stable, 2 for unstable
 
-const sortAlgorithms = {
-    bubble: "bubbleSort",
-    cocktail: "cocktailSort",
-    selection: "selectionSort",
-    doubleSelection: "doubleSelectionSort",
-    insertion: "insertionSort",
-    shell: "shellSort",
-    quick: "quickSort",
-    heap: "heapSort",
-    bogo: "bogoSort",
-    advancedBogo: "advancedBogoSort",
-    intro: "introSort"
-};
 
-window.sorters = new Proxy(sortAlgorithms, {
-    get(target, prop) {
-        const key = toCamelCase(String(prop));
-        const isDefault = !(key in target);
-        const fnName = target[key] || "bubbleSort";
-        const sortFn = window[fnName] || window.bubbleSort;
 
-        return (event) => {
-            if (event === 'start') {
-                if (isDefault) {
-                    consoles.error(`Algorithm "${String(prop)}" not found. Defaulting to bubbleSort.`);
-                } else if (typeof window[fnName] !== 'function') {
-                    consoles.error(`Algorithm "${fnName}" is not loaded yet! Defaulting to bubbleSort.`);
-                }
-
-                if (typeof sortFn === 'function') {
-                    sortFn(barArray);
-                    consoles.system(`Sorting engine started. Sort: ${window.currentSort} Sort.`);
-                } else {
-                    consoles.error(`Default algorithm bubbleSort is not loaded yet!`);
-                }
-            } else {
-                stopSort();
-            }
-        };
-    }
-});

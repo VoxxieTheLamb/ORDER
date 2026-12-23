@@ -31,6 +31,8 @@
   function render() {
     frame++;
     const state = window.stableState;
+    const isExperimental = Boolean(window.experimentalMode);
+
     const isStable = state === 1;
     const isUnstable = state === 2;
     const isDisabled = state === 0;
@@ -92,6 +94,8 @@
           border: 'rgba(139, 148, 158, 0.25)'
         };
 
+    const expGlitchBurst = isExperimental && Math.random() > 0.82;
+
     tctx.clearRect(0, 0, width, height);
 
     drawRoundedRect(1, 1, width - 2, height - 2, 10);
@@ -100,7 +104,11 @@
     tctx.fillStyle = theme.bgTint;
     tctx.fill();
     tctx.lineWidth = 1.5;
-    tctx.strokeStyle = theme.border;
+    tctx.strokeStyle = expGlitchBurst
+      ? 'rgba(188, 140, 255, 0.7)'
+      : isExperimental
+      ? 'rgba(188, 140, 255, 0.35)'
+      : theme.border;
     tctx.stroke();
 
     tctx.save();
@@ -123,10 +131,28 @@
     });
 
     tctx.font = '600 11px "SF Mono", "Fira Code", Consolas, monospace';
-    tctx.fillStyle = '#8b949e';
     tctx.textAlign = 'right';
     tctx.textBaseline = 'middle';
-    tctx.fillText('TERM // STATUS_MON', width - 14, 14);
+
+    if (isExperimental) {
+      const headerText = expGlitchBurst && Math.random() > 0.5
+        ? 'EXP // EXP3R1M3NT4L_M0D3'
+        : 'EXP // EXPERIMENTAL MODE';
+      const headerJitterX = expGlitchBurst ? (Math.random() - 0.5) * 4 : 0;
+
+      if (expGlitchBurst) {
+        tctx.fillStyle = 'rgba(0, 240, 255, 0.75)';
+        tctx.fillText(headerText, width - 14 + headerJitterX - 2, 14);
+        tctx.fillStyle = 'rgba(255, 0, 128, 0.75)';
+        tctx.fillText(headerText, width - 14 + headerJitterX + 2, 14);
+      }
+
+      tctx.fillStyle = '#d2a8ff';
+      tctx.fillText(headerText, width - 14 + headerJitterX, 14);
+    } else {
+      tctx.fillStyle = '#8b949e';
+      tctx.fillText('TERM // STATUS_MON', width - 14, 14);
+    }
 
     tctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
     for (let y = 30; y < height; y += 4) {
@@ -150,14 +176,23 @@
 
     let offsetX = 0;
     let offsetY = 0;
-    if (isUnstable && Math.random() > 0.85) {
-      offsetX = (Math.random() - 0.5) * 4;
-      offsetY = (Math.random() - 0.5) * 2;
+    if ((isUnstable && Math.random() > 0.85) || expGlitchBurst) {
+      const intensity = expGlitchBurst ? 7 : 4;
+      offsetX = (Math.random() - 0.5) * intensity;
+      offsetY = (Math.random() - 0.5) * (intensity * 0.5);
     }
 
     tctx.font = '700 28px "SF Mono", "Fira Code", Consolas, monospace';
     tctx.textAlign = 'left';
     tctx.textBaseline = 'middle';
+
+    if (expGlitchBurst) {
+      tctx.fillStyle = 'rgba(0, 240, 255, 0.65)';
+      tctx.fillText(theme.label, 58 + offsetX - 3, 68 + offsetY);
+      tctx.fillStyle = 'rgba(255, 0, 110, 0.65)';
+      tctx.fillText(theme.label, 58 + offsetX + 3, 68 + offsetY);
+    }
+
     tctx.shadowColor = theme.glow;
     tctx.shadowBlur = isInactive ? 0 : 14;
     tctx.fillStyle = theme.primary;
@@ -166,7 +201,7 @@
     tctx.shadowBlur = 0;
 
     if (!isInactive) {
-      const blinkRate = isUnstable ? 12 : isAwaiting ? 18 : 28;
+      const blinkRate = isUnstable || isExperimental ? 12 : isAwaiting ? 18 : 28;
       const cursorVisible = Math.floor(frame / blinkRate) % 2 === 0;
       if (cursorVisible) {
         const textWidth = tctx.measureText(theme.label).width;
@@ -179,7 +214,42 @@
     tctx.fillStyle = isInactive
       ? 'rgba(255, 255, 255, 0.25)'
       : 'rgba(255, 255, 255, 0.45)';
-    tctx.fillText(`> ${theme.sub}`, 58, 98);
+    const subText = isExperimental ? `> ${theme.sub} [EXP]` : `> ${theme.sub}`;
+    tctx.fillText(subText, 58 + (expGlitchBurst ? offsetX * 0.5 : 0), 98);
+
+    if (expGlitchBurst) {
+      const sliceCount = Math.floor(Math.random() * 3) + 1;
+      for (let i = 0; i < sliceCount; i++) {
+        const sliceY = 30 + Math.random() * (height - 40);
+        const sliceH = 3 + Math.random() * 8;
+        const shiftX = (Math.random() - 0.5) * 18;
+
+        tctx.drawImage(
+          terminalCanvas,
+          0,
+          sliceY * dpr,
+          width * dpr,
+          sliceH * dpr,
+          shiftX,
+          sliceY,
+          width,
+          sliceH
+        );
+      }
+      
+      if (Math.random() > 0.5) {
+        tctx.fillStyle =
+          Math.random() > 0.5
+            ? 'rgba(0, 240, 255, 0.18)'
+            : 'rgba(210, 168, 255, 0.18)';
+        tctx.fillRect(
+          Math.random() * width * 0.5,
+          30 + Math.random() * (height - 35),
+          40 + Math.random() * 120,
+          2
+        );
+      }
+    }
 
     tctx.restore();
     requestAnimationFrame(render);

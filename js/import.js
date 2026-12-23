@@ -5,6 +5,8 @@
         'js/utilities/sound.js',
         'js/utilities/settings.js',
         'js/utilities/popup.js',
+        'js/utilities/experiments.js',
+        'js/utilities/bar.js',
         
         'js/core/barCreator.js',
         'js/utilities/resizer.js', // NOTE: This should only load once, it handles resizing both canvases to the correct dimensions
@@ -26,7 +28,12 @@
         'js/algorithms/heap.js',
         'js/algorithms/bogo.js',
         'js/algorithms/advBogo.js',
-        'js/algorithms/intro.js'
+        'js/algorithms/intro.js',
+        'js/algorithms/optimizedBubble.js',
+        'js/algorithms/optimizedCocktail.js',
+        'js/algorithms/optimizedSelection.js',
+        'js/algorithms/optimizedInsertion.js',
+        'js/algorithms/optimizedQuick.js'
         
     ];
     const target = document.head || document.documentElement;
