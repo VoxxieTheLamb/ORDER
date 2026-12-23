@@ -15,7 +15,7 @@ canvas {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 100px;
+    gap: 70px;
 }
 .overlay {
     position: fixed;
@@ -30,4 +30,8 @@ canvas {
     justify-content: center;
     padding: 24px;
     text-align: center;
+}
+#stableCanvas {
+  border-radius: 10px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
 }

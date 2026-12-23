@@ -314,6 +314,7 @@ async function endSort(array) {
     window.sort++;
     sortBtn.innerText = "Sort!";
     window.isSorting = false;
+    checkStability(array);
 }
 
 async function readAllSorts() {

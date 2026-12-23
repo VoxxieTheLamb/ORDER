@@ -8,6 +8,7 @@ const duplicateValue = document.getElementById("duplicateValue");
 
 function createBars() {
     barArray = [];
+    window.stableState = (duplicateGroups > 0) ? null : 0;
     for (let idx = 0; idx < barAmount; idx++) {
         let barHeight;
         

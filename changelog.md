@@ -4,7 +4,7 @@
 
 ### OFFICIAL CHANGELOG FOR PROJECT: ORDER
 
-#### CURRENTLY IN VERSION: 1.0.1
+#### CURRENTLY IN VERSION: 1.1.0
 
 ## ==================================
 
@@ -15,9 +15,13 @@
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
 
+* v1.1.0
+	* Added Tournament Mode
+	* Added Stability Checker
+
 * v1.0.1
 	* Fixed Major bug where Sounds break
-	* Fixed Version of Changelog
+	* Fixed changelog version identification
 
 * v1.0.0
 	* Added Sounds
@@ -59,7 +63,7 @@
 
 * v0.3.0
     * Added phoneHandler.js
-    * Added extra to HTML, CSS
+    * Added additional HTML and CSS components
     * Added phone.css
 
 * v0.2.0

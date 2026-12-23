@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles/slider.css">
     <link rel="stylesheet" href="styles/stuff.css">
     <link rel="stylesheet" href="styles/settings.css">
+    <link rel="stylesheet" href="styles/split.css">
     <script src="js/import.js" defer></script>
     <script>
         (function () {
@@ -25,6 +26,7 @@
     <section class="center">
         <h1>ORDER</h1>
         <canvas id="consoleCanvas"></canvas>
+        <canvas id="stableCanvas"></canvas>
     </section>
     <section class="center">
         <button id="shuffleBtn" class="btn-sleek">Shuffle System</button>
@@ -32,6 +34,7 @@
         <label for="duplicateSlider">
             Duplicate Groups: <span id="duplicateValue">Off (Unique)</span>
         </label>
+        <button class="split-popup-trigger btn-sleek" id="openSetupBtn" data-split-popup>Open Options</button>
         <input type="range" id="duplicateSlider" min="0" max="20" value="1">
         <button id="statsBtn" class="btn-sleek">Sort Averages (0)</button>
         <div class="select-sleek-wrap">
@@ -49,7 +52,7 @@
                 <option value="AdvancedBogo">The Smart Sort</option>
                 <option value="Intro">IntroSort</option>
             </select>
-        </select>
+        </div>
         
     </div>
     <div class="slider-sleek-wrap">

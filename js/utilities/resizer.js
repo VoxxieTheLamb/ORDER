@@ -10,7 +10,7 @@ async function resizeCanvas() {
   simCanvas.height = (window.innerHeight - 400);
   consoleCanvas.width = (window.innerWidth - 1400);
   consoleCanvas.height = 300;
-  visibleMsgs = Math.floor(consoleCanvas.height / (height + 2));
+  visibleMsgs = Math.floor(consoleCanvas.height / (consoleCanvas.height + 2));
   window.simCanvasTop = 0;
   window.simCanvasBottom = simCanvas.height - 1;
   window.simCanvasLeft = 0;
