@@ -9,8 +9,8 @@
         'js/utilities/bar.js',
         
         'js/core/barCreator.js',
-        'js/utilities/resizer.js', // NOTE: This should only load once, it handles resizing both canvases to the correct dimensions
         'js/core/helper.js',
+        'js/utilities/resizer.js', // NOTE: This should only load once, it handles resizing both canvases to the correct dimensions
         'js/core/console.js',
         'js/core/slider.js',
         'js/core/comparer.js',
@@ -33,7 +33,8 @@
         'js/algorithms/optimizedCocktail.js',
         'js/algorithms/optimizedSelection.js',
         'js/algorithms/optimizedInsertion.js',
-        'js/algorithms/optimizedQuick.js'
+        'js/algorithms/optimizedQuick.js',
+        'js/algorithms/optimizedIntro.js'
         
     ];
     const target = document.head || document.documentElement;

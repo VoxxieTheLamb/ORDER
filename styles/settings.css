@@ -779,3 +779,22 @@ canvas {
 body.experimental-mode .experimental-only {
     display: inline-flex !important;
 }
+.select-sleek optgroup {
+  font-style: normal;
+  font-weight: 700;
+  background-color: var(--surface-elevated);
+}
+
+.select-sleek optgroup[label="Standard Sorts"] {
+  color: var(--accent);
+}
+
+.select-sleek optgroup.experimental-only {
+  color: var(--danger);
+}
+
+.select-sleek optgroup option {
+  background-color: var(--surface);
+  color: var(--text);
+  font-weight: 400;
+}

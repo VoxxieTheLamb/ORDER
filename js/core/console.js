@@ -386,20 +386,28 @@ consoleCanvas.addEventListener('mousemove', (mouse) => {
     consoleCanvas.style.cursor = overClear ? "pointer" : "default";
 });
 async function endSort(array) {
+    const maxVal = Math.max(...array.map(bar => bar ? bar.height : 0)) || 1;
+    window.maxValue = maxVal;
     let waveWidth = Math.ceil(array.length * 0.2);
+    
     for (let idx = 0; idx < array.length; idx++) {
         highlightCurrentBar(array[idx]);
         if (idx - waveWidth >= 0) returnCurrentBar(array[idx - waveWidth]);
         await drawBars(simCanvas.width, simCanvas.height);
+        if (array[idx]) sendClick(array[idx].height, maxVal);
     }
+    
     for (waveWidth; waveWidth !== 0; waveWidth--) {
         returnCurrentBar(array[array.length - waveWidth]);
         await drawBars(simCanvas.width, simCanvas.height);
     }
+    
     for (let idx = 0; idx < array.length; idx++) {
         highlightCurrentBar(array[idx]);
     }
     await drawBars(simCanvas.width, simCanvas.height);
+    sendComplete();
+    
     await new Promise(resolve => setTimeout(resolve, 1000));
     for (let idx = 0; idx < array.length; idx++) {
         returnCurrentBar(array[idx]);

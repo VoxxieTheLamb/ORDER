@@ -40,22 +40,29 @@
         <div class="select-sleek-wrap">
             <select name="sorts" id="sortSelect" class="select-sleek">
                 <option value="" disabled selected>--Please choose an option--</option>
-                <option value="Bubble">Bubble Sort</option>
-                <option value="lBubble" class="experimental-only">Legacy Bubble Sort</option>
-                <option value="Cocktail">Cocktail Sort</option>
-                <option value="lCocktail" class="experimental-only">Legacy Cocktail Sort</option>
-                <option value="Selection">Selection Sort</option>
-                <option value="lSelection" class="experimental-only">Legacy Selection Sort</option>
-                <option value="DoubleSelection">DoubleSelection Sort</option>
-                <option value="Insertion">Insertion Sort</option>
-                <option value="lInsertion" class="experimental-only">Legacy Insertion Sort</option>
-                <option value="Shell">Shell Sort</option>
-                <option value="Quick">Quick Sort</option>
-                <option value="lQuick" class="experimental-only">Legacy "Quick" Sort</option>
-                <option value="Heap">Heap Sort</option>
-                <option value="Bogo">The Best Sort</option>
-                <option value="AdvancedBogo">The Smart Sort</option>
-                <option value="Intro">IntroSort</option>
+                
+                <optgroup label="Standard Sorts">
+                    <option value="Bubble">Bubble Sort</option>
+                    <option value="Cocktail">Cocktail Sort</option>
+                    <option value="DoubleSelection">Double Selection Sort</option>
+                    <option value="Heap">Heap Sort</option>
+                    <option value="Insertion">Insertion Sort</option>
+                    <option value="Intro">IntroSort</option>
+                    <option value="Quick">Quick Sort</option>
+                    <option value="Selection">Selection Sort</option>
+                    <option value="Shell">Shell Sort</option>
+                    <option value="Bogo">The Best Sort</option>
+                    <option value="AdvancedBogo">The Smart Sort</option>
+                </optgroup>
+                
+                <optgroup label="Legacy Sorts" class="experimental-only">
+                    <option value="lBubble" class="experimental-only">Legacy Bubble Sort</option>
+                    <option value="lCocktail" class="experimental-only">Legacy Cocktail Sort</option>
+                    <option value="lInsertion" class="experimental-only">Legacy Insertion Sort</option>
+                    <option value="lIntro">Legacy IntroSort</option>
+                    <option value="lQuick" class="experimental-only">Legacy "Quick" Sort</option>
+                    <option value="lSelection" class="experimental-only">Legacy Selection Sort</option>
+                </optgroup>
             </select>
         </div>
         

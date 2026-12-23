@@ -44,20 +44,24 @@ function setObject(array, idx, newObject) {
 
 async function swap(array, a, b) {
     if (!checkSort()) return;
-    const barA = array[a];
-    const barB = array[b];
-    window.readCount += 2;
+    const barA = getObject(array, a);
+    const barB = getObject(array, b);
+    // window.readCount += 2;
+    // this.
     if (barA) barA.color = SWAP_COLOR;
     if (barB) barB.color = SWAP_COLOR;
-    window.writeCount += 2;
-    array[a] = barB;
-    array[b] = barA;
-    sendSwap();
-    await drawBars(simCanvas.width, simCanvas.height);
-    if (array[a] && array[a].color === SWAP_COLOR) delete array[a].color;
-    if (array[b] && array[b].color === SWAP_COLOR) delete array[b].color;
-}
+    setObject(array, a, barB);
+    setObject(array, b, barA);
+    
+    if (array[a]) {
+        const maxVal = window.maxValue || simCanvas.height;
+        sendSwap(array[a].height, maxVal);
+    }
 
+    await drawBars(simCanvas.width, simCanvas.height);
+    if (barB && barB.color === SWAP_COLOR) delete array[a].color;
+    if (barA && barA.color === SWAP_COLOR) delete array[b].color;
+}
 async function shift(array, fromIdx, toIdx) {
     if (!checkSort()) return;
 
@@ -106,21 +110,33 @@ function checkSort() {
     return Boolean(window.isSorting);
 }
 
-async function shuffle(array){
-    let bar;
-    for(let j = array.length - 1; j > 0; j--){
-        bar = array[j];
-        let tempC = bar.color;
-        bar.color = "#00ff00";
+async function shuffle(array) {
+    for (let j = array.length - 1; j > 0; j--) {
         const randomIdx = Math.floor(Math.random() * (j + 1));
-        await swapS(array, j, randomIdx);
-        bar.color = tempC;
+        const barA = array[j];
+        const barB = array[randomIdx];
+        
+        barA.color = SWAP_COLOR;
+        barB.color = SWAP_COLOR;
+        
+        array[j] = barB;
+        array[randomIdx] = barA;
+        
+        sendSwap();
         await drawBars(simCanvas.width, simCanvas.height);
+        
+        delete barA.color;
+        delete barB.color;
     }
-    for(let j = array.length - 1; j >= 0; j--){
-        bar = array[j];
-        bar.pos = j;
+
+    for (let j = array.length - 1; j >= 0; j--) {
+        array[j].pos = j;
+        delete array[j].color;
     }
+
+    window.readCount = 0;
+    window.writeCount = 0;
+    await drawBars(simCanvas.width, simCanvas.height);
 }
 
 shuffleBtn.addEventListener('click', async () =>{
@@ -168,12 +184,13 @@ const sortAlgorithms = {
     heap: "heapSort",
     bogo: "bogoSort",
     advancedBogo: "advancedBogoSort",
-    intro: "introSort",
+    intro: "optimizedIntroSort",
     lBubble: "bubbleSort",
     lCocktail: "cocktailSort",
     lSelection: "selectionSort",
     lInsertion: "insertionSort",
-    lQuick: "quickSort"
+    lQuick: "quickSort",
+    lIntro: "introSort",
 };
 
 window.sorters = new Proxy(sortAlgorithms, {

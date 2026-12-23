@@ -4,7 +4,7 @@
 
 ### OFFICIAL CHANGELOG FOR PROJECT: ORDER
 
-#### CURRENTLY IN VERSION: 1.2.0
+#### CURRENTLY IN VERSION: 1.3.0
 
 ## ==================================
 
@@ -15,10 +15,14 @@
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
 
+* v1.3.0
+    * Optimized IntroSort
+    * Overhauled Sound System
+
 * v1.2.0
-	* Added Experimental Mode
-	* Converted past sorts to Legacy
-	* Optimized a few sorts
+    * Added Experimental Mode
+    * Converted Previous Sorts to Legacy
+    * Optimized Existing Sorting Algorithms
 
 * v1.1.0
 	* Added Tournament Mode
