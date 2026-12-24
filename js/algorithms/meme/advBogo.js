@@ -3,13 +3,15 @@ async function advancedBogoSort(array) {
     let shuffles = 0;
 
     while (locked < array.length - 1) {
+        window.loopCount++;
         let isSorted = true;
 
         for (let idx = locked; idx < array.length - 1; idx++) {
+            window.loopCount++;
             let iVal = getValue(array, idx);
             let jVal = getValue(array, idx + 1);
             if(!checkSort()) return;
-            if (iVal > jVal) {
+            if (isGrThan(iVal, jVal)) {
                 isSorted = false;
                 await swap(array, idx, idx + 1);
                 await drawBars(simCanvas.width, simCanvas.height);
@@ -22,7 +24,8 @@ async function advancedBogoSort(array) {
         let minVal = getValue(array, locked);
         let isSmallest = true;
         for (let k = locked + 1; k < array.length; k++) {
-            if (getValue(array, k) < minVal) {
+            window.loopCount++;
+            if (isLeThan(getValue(array, k), minVal)) {
                 isSmallest = false;
                 if(!checkSort()) return;
                 break;
@@ -36,6 +39,7 @@ async function advancedBogoSort(array) {
 
         shuffles++;
         for (let j = array.length - 1; j > locked; j--) {
+            window.loopCount++;
             const randomIdx = locked + Math.floor(Math.random() * (j - locked + 1));
             await swap(array, j, randomIdx);
             await drawBars(simCanvas.width, simCanvas.height);
@@ -45,9 +49,10 @@ async function advancedBogoSort(array) {
 
     await endSort(array);
 
-    if (array.length > 20) {
+    if (isGrThan(array.length, 20)) {
         let chance = 1n;
         for (let a = array.length; a > 0; a--) {
+            window.loopCount++;
             chance *= BigInt(a);
         }
         consoles.system(

@@ -46,8 +46,7 @@ async function swap(array, a, b) {
     if (!checkSort()) return;
     const barA = getObject(array, a);
     const barB = getObject(array, b);
-    // window.readCount += 2;
-    // this.
+    window.swapCount++;
     if (barA) barA.color = SWAP_COLOR;
     if (barB) barB.color = SWAP_COLOR;
     setObject(array, a, barB);
@@ -68,6 +67,7 @@ async function shift(array, fromIdx, toIdx) {
     const bar = array[fromIdx];
     window.readCount++;
     window.writeCount++;
+    window.swapCount++;
 
     if (bar) {
         const prevTimer = activeReadTimers.get(bar);
@@ -100,6 +100,7 @@ async function swapS(array, a, b){
 }
 
 function stopSort() {
+    consoles.warn("Warning: Stopping an Algorithm early may cause errors.")
     if (window.isSorting) {
         window.isSorting = false;
         consoles.system("Sorting engine stopped.");
@@ -181,7 +182,7 @@ const sortAlgorithms = {
     insertion: "optimizedInsertionSort",
     shell: "shellSort",
     quick: "optimizedQuickSort",
-    heap: "heapSort",
+    heap: "optimizedHeapSort",
     bogo: "bogoSort",
     advancedBogo: "advancedBogoSort",
     intro: "optimizedIntroSort",
@@ -191,6 +192,10 @@ const sortAlgorithms = {
     lInsertion: "insertionSort",
     lQuick: "quickSort",
     lIntro: "introSort",
+    lHeap: "heapSort",
+    stalin: "stalinSort",
+    gnome: "gnomeSort",
+    solarBitflip: "solarBitflipSort"
 };
 
 window.sorters = new Proxy(sortAlgorithms, {

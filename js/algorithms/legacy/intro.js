@@ -1,5 +1,5 @@
 async function introSort(array) {
-    if (array.length <= 1) {
+    if (isLEQTo(array.length, 1)) {
         await endSort(array);
         return;
     }
@@ -12,14 +12,14 @@ async function introSort(array) {
 
 async function medianOfThree(array, lower, upper) {
     let mid = lower + Math.floor((upper - lower) / 2);
-
-    if (getValue(array, mid) < getValue(array, lower)) {
+    
+    if (isLeThan(getValue(array, mid), getValue(array, lower))) {
         await swap(array, lower, mid);
     }
-    if (getValue(array, upper) < getValue(array, lower)) {
+    if (isLeThan(getValue(array, upper), getValue(array, lower))) {
         await swap(array, lower, upper);
     }
-    if (getValue(array, mid) < getValue(array, upper)) {
+    if (isLeThan(getValue(array, mid), getValue(array, upper))) {
         await swap(array, mid, upper);
     }
 }
@@ -27,12 +27,13 @@ async function medianOfThree(array, lower, upper) {
 async function splitHelper(array, lower, upper) {
     await medianOfThree(array, lower, upper);
     if (!checkSort()) return;
-
+    
     let pivot = getValue(array, upper);
     let wall = lower;
     for (let a = lower; a < upper; a++) {
+        window.loopCount++;
         let idx = getValue(array, a);
-        if (idx <= pivot) {
+        if (isLEQTo(idx, pivot)) {
             await swap(array, a, wall);
             wall++;
         }
@@ -43,13 +44,13 @@ async function splitHelper(array, lower, upper) {
 }
 
 async function quickSortStartHelper(array, lower = 0, upper = array.length - 1, depth = 0, depthLimit) {
-    if (!checkSort() || lower >= upper) return;
-    if (depth >= depthLimit) {
+    if (!checkSort() || isGEQTo(lower, upper)) return;
+    if (isGEQTo(depth, depthLimit)) {
         consoles.info(`Heap Sort triggered at depth ${depth}. Limit: ${depthLimit}.`);
         await heapSortHelper(array, lower, upper);
         return;
     }
-    if (upper - lower < 10) {
+    if (isLeThan(upper - lower, 10)) {
         consoles.info(`Insertion Sort triggered. Partition size: ${upper - lower + 1}.`);
         await insertionSortHelper(array, lower, upper);
         return;
@@ -66,11 +67,13 @@ async function heapSortHelper(array, low, high) {
     if (size <= 1) return;
     
     for (let loop = Math.floor(size / 2) - 1; loop >= 0; loop--) {
+        window.loopCount++;
         await heapifyHelper(array, low, size, loop);
         if (!checkSort()) return;
     }
     
     for (let endOffset = size - 1; endOffset > 0; endOffset--) {
+        window.loopCount++;
         await swap(array, low, low + endOffset);
         await heapifyHelper(array, low, endOffset, 0);
         if (!checkSort()) return;
@@ -86,36 +89,38 @@ async function heapifyHelper(array, low, size, i) {
     
     let pHeight = getValue(array, low + largest);
     
-    if (childL < size) {
+    if (isLeThan(childL, size)) {
         let cLHeight = getValue(array, low + childL);
-        if (cLHeight > pHeight) {
+        if (isGrThan(cLHeight, pHeight)) {
             largest = childL;
             pHeight = cLHeight;
         }
     }
     
-    if (childR < size) {
+    if (isLeThan(childR, size)) {
         let cRHeight = getValue(array, low + childR);
-        if (cRHeight > pHeight) {
+        if (isGrThan(cRHeight, pHeight)) {
             largest = childR;
         }
     }
     
-    if (largest !== parent) {
+    if (isNEQTo(largest, parent)) {
         await swap(array, low + largest, low + parent);
         await heapifyHelper(array, low, size, largest);
     }
 }
 async function insertionSortHelper(array, low, high) {
     for (let i = low + 1; i <= high; i++) {
+        window.loopCount++;
         if (!checkSort()) return;
         
         let iVal = getValue(array, i);
         for (let j = i - 1; j >= low; j--) {
+            window.loopCount++;
             if (!checkSort()) return;
             
             let jVal = getValue(array, j);
-            if (iVal < jVal) {
+            if (isLeThan(iVal, jVal)) {
                 await swap(array, j, j + 1);
             } else {
                 break;

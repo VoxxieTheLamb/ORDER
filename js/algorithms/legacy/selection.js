@@ -3,11 +3,13 @@ async function selectionSort(array){
     let currentVal;
     let maxIdx;
     for(let j = 0; j < array.length; j++){
+        window.loopCount++;
         maxVal = getValue(array, 0);
         maxIdx = 0;
         for(let idx = 0; idx < array.length - j; idx++){
+            window.loopCount++;
             currentVal = getValue(array, idx);
-            if(currentVal > maxVal){
+            if(isGrThan(currentVal, maxVal)){
                 maxIdx = idx;
                 maxVal = currentVal;
             }

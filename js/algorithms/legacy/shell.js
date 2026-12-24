@@ -1,14 +1,17 @@
 async function shellSort(array){
     let gap = Math.floor(array.length / 2);
-    while(gap >= 1){
+    while(isGEQTo(gap, 1)){
+        window.loopCount++;
         for(let i = gap; i < array.length ; i++){
+            window.loopCount++;
             let temp = array[i];
             
             for (let j = i - gap; j >= 0; j -= gap){
+                window.loopCount++;
                 let jVal = getValue(array, j);
                 let iVal = temp.height;
                 if(!checkSort()) return;
-                if(iVal < jVal){
+                if(isLeThan(iVal, jVal)){
                     await swap(array, j, j + gap);
                 } else break;
             }

@@ -349,6 +349,14 @@ function animateConsoleBox() {
     requestAnimationFrame(animateConsoleBox);
 }
 animateConsoleBox();
+
+
+
+
+
+
+
+
 consoleCanvas.addEventListener('wheel', (mouse) => {
     mouse.preventDefault();
     scrollOffset += mouse.deltaY < 0 ? -1 : 1;
@@ -416,6 +424,9 @@ async function endSort(array) {
     readAllSorts();
     window.readCount = 0;
     window.writeCount = 0;
+    window.swapCount = 0;
+    window.comparisonCount = 0;
+    window.loopCount = 0;
     window.sort++;
     sortBtn.innerText = "Sort!";
     window.isSorting = false;
@@ -432,6 +443,9 @@ async function readAllSorts() {
         bars: window.bars,
         reads: window.readCount,
         writes: window.writeCount,
+        swaps: window.swapCount,
+        comparisons: window.comparisonCount,
+        loop: window.loopCount,
         total: window.readCount + window.writeCount,
         delay: window.delay
     };
@@ -449,7 +463,7 @@ async function readAllSorts() {
     renderStatsModal();
     
     consoles.success(
-        `Sort: ${sortName} (#${totals.length})\nBar Count: ${run.bars}\nReads: ${run.reads} | Writes: ${run.writes}\nTotal Ops: ${run.total}\nMo3: ${mo3} | Mo5: ${mo5} | Mo12: ${mo12}`,
+        `Sort: ${sortName} (#${totals.length})\nBar Count: ${run.bars}\nReads: ${run.reads} | Writes: ${run.writes}\nSwaps: ${run.swaps} | Comparisons: ${run.comparisons}\nLoops: ${run.loop}\nTotal Ops: ${run.total}\nMo3: ${mo3} | Mo5: ${mo5} | Mo12: ${mo12}`,
         true
     );
 }

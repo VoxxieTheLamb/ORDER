@@ -15,6 +15,8 @@ function getAudioContext() {
 const sounds = {
     click: new Audio("assets/sfx/click.ogg"),
     swap: new Audio("assets/sfx/swap.ogg"),
+    survive: new Audio("assets/sfx/survive.ogg"),
+    eliminated: new Audio("assets/sfx/eliminated.ogg"),
     complete: new Audio("assets/sfx/complete.ogg"),
     error: new Audio("assets/sfx/error.ogg"),
     warn: new Audio("assets/sfx/warn.ogg"),
@@ -107,7 +109,25 @@ function sendSwap(value = 50, maxValue = 100) {
         playFile("swap", normalizedHeight);
     }
 }
+function sendSurvive(value = 50, maxValue = 100) {
+    const normalizedHeight = Math.max(0, Math.min(1, value / maxValue));
+    
+    if (window.sortAudioMode === "synth") {
+        playSynthBlip(normalizedHeight, 0.07, 'sine');
+    } else {
+        playFile("survive", normalizedHeight);
+    }
+}
 
+function sendEliminated(value = 50, maxValue = 100) {
+    const normalizedHeight = Math.max(0, Math.min(1, value / maxValue));
+    
+    if (window.sortAudioMode === "synth") {
+        playSynthBlip(normalizedHeight * 0.25, 0.14, 'square', true);
+    } else {
+        playFile("eliminated", normalizedHeight);
+    }
+}
 function sendComplete() {
     if (window.sortAudioMode === "synth") {
         [0.2, 0.45, 0.7, 1.0].forEach((h, i) => {

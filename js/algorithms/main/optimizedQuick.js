@@ -2,19 +2,20 @@ async function oSplit(array, lower, upper){
     let pivot = getValue(array, upper);
     let wall = lower;
     for(let a = lower; a < upper; a++){
+        window.loopCount++;
         let idx = getValue(array, a);
-        if(idx <= pivot){
-            if(a !== wall) await swap(array, a, wall);
+        if(isLEQTo(idx, pivot)){
+            if(isNEQTo(a, wall)) await swap(array, a, wall);
             wall++;
             
         }
     }
     if(!checkSort()) return;
-    if(upper !== wall) await swap(array, wall, upper);
+    if(isNEQTo(upper, wall)) await swap(array, wall, upper);
     return wall;
 }
 async function optimizedQuickSortStart(array, lower = 0, upper = array.length - 1){
-    if(lower >= upper) return;
+    if(isGEQTo(lower, upper)) return;
     let pivotIdx = await oSplit(array, lower, upper);
     if(!checkSort()) return;
     await optimizedQuickSortStart(array, lower, pivotIdx - 1);
@@ -22,7 +23,6 @@ async function optimizedQuickSortStart(array, lower = 0, upper = array.length - 
     
 }
 async function optimizedQuickSort(array){
-    console.count("quickSort invoked");
     await optimizedQuickSortStart(array);
     await endSort(array);
     if(!checkSort()) return;
