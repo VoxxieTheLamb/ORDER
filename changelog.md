@@ -4,7 +4,7 @@
 
 ### OFFICIAL CHANGELOG FOR PROJECT: ORDER
 
-#### CURRENTLY IN VERSION: 1.4.0
+#### CURRENTLY IN VERSION: 1.5.0
 
 ## ==================================
 
@@ -14,6 +14,17 @@
 * 0.0.x (Patch): Bugfixes, emergency fixes, and minor tweaks.
 * 0.x.0 (Minor): New features, added sections, or system milestones during development.
 * x.0.0 (Major): Major stable releases. Subsequent major bumps indicate breaking changes.
+
+* v1.5.0
+	* Added Merge Sort, Radix Sort (LSD), and Bitonic Sort (with Power-of-2 slider snapping)
+	* Completed Phase 1 Analysis Suite:
+		* Complexity Lab (Theoretical vs. Empirical Big-O & log-log regression)
+		* Memory Analyzer (Auxiliary buffer & call-stack depth tracking)
+		* Best / Average / Worst Case Lab (Headless multi-profile benchmark runner)
+		* Live Recursion Tree Viewer (With Dock HUD mode & active stack highlighting)
+		* Recurrence Relation & Master Theorem Analyzer
+		* Information-Theoretic Lower Bound Reference (⌈log₂(n!)⌉)
+	* Added global sort verification (`verifySorted`)
 
 * v1.4.0
 	* Added Meme Sorts (gnome, Miracle, Stalin)
