@@ -23,6 +23,7 @@
         'js/core/memoryAnalyzer.js',
         'js/core/caseLab.js',
         'js/core/recursionTree.js',
+        'js/core/recurrenceAnalyzer.js',
         
         'js/algorithms/legacy/bubble.js',
         'js/algorithms/legacy/cocktail.js',
