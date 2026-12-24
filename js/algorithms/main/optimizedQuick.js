@@ -14,14 +14,20 @@ async function oSplit(array, lower, upper){
     if(isNEQTo(upper, wall)) await swap(array, wall, upper);
     return wall;
 }
-async function optimizedQuickSortStart(array, lower = 0, upper = array.length - 1){
-    if(isGEQTo(lower, upper)) return;
-    let pivotIdx = await oSplit(array, lower, upper);
-    if(!checkSort()) return;
-    await optimizedQuickSortStart(array, lower, pivotIdx - 1);
-    await optimizedQuickSortStart(array, pivotIdx + 1, upper);
-    
+async function optimizedQuickSortStart(array, lower = 0, upper = array.length - 1) {
+    const isBase = isGEQTo(lower, upper);
+    pushTreeNode(`quick [${lower}..${upper}]`, lower, upper, isBase ? 'base' : 'partition');
+    try {
+        if (isBase) return;
+        let pivotIdx = await oSplit(array, lower, upper);
+        if (!checkSort()) return;
+        await optimizedQuickSortStart(array, lower, pivotIdx - 1);
+        await optimizedQuickSortStart(array, pivotIdx + 1, upper);
+    } finally {
+        popTreeNode();
+    }
 }
+
 async function optimizedQuickSort(array){
     await optimizedQuickSortStart(array);
     await endSort(array);

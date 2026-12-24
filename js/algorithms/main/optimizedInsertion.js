@@ -11,7 +11,7 @@ async function optimizedInsertionSort(array) {
             window.loopCount++;
             if (!checkSort()) return;
             
-            await shift(array, j, j + 1);
+            if (!overhead) await shift(array, j, j + 1);
             j--;
         }
         temp = setObject(array, j + 1, temp);

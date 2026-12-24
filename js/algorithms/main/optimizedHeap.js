@@ -40,40 +40,49 @@ async function optimizedHeapSort(array) {
 
 async function optimizedHeapify(array, size, root) {
     let left = (root << 1) + 1;
-    if (isGEQTo(left, size)) return true;
+    const isLeaf = isGEQTo(left, size);
+    pushTreeNode(`sift [${root}/${size}]`, root, size - 1, isLeaf ? 'base' : 'heap');
+    try {
+        if (isLeaf) return true;
 
-    const rootBar = getObject(array, root);
-    const rootVal = rootBar.height;
-    let hole = root;
+        const rootBar = getObject(array, root);
+        const rootVal = rootBar.height;
+        let hole = root;
 
-    while (isLeThan(left, size)) {
-        window.loopCount++;
-        if (!checkSort()) return false;
-        let largest = left;
-        let largestVal = getValue(array, left);
+        while (isLeThan(left, size)) {
+            window.loopCount++;
+            if (!checkSort()) return false;
+            let largest = left;
+            let largestVal = getValue(array, left);
 
-        const right = left + 1;
-        if (isLeThan(right, size)) {
-            const rightVal = getValue(array, right);
-            if (isGrThan(rightVal, largestVal)) {
-                largest = right;
-                largestVal = rightVal;
+            const right = left + 1;
+            if (isLeThan(right, size)) {
+                const rightVal = getValue(array, right);
+                if (isGrThan(rightVal, largestVal)) {
+                    largest = right;
+                    largestVal = rightVal;
+                }
             }
+
+            if (isLEQTo(largestVal, rootVal)) break;
+
+            pushTreeNode(`node [${hole}→${largest}]`, largest, size - 1, 'split');
+            await shift(array, largest, hole);
+            hole = largest;
+            left = (hole << 1) + 1;
         }
 
-        if (isLEQTo(largestVal, rootVal)) break;
+        if (isNEQTo(hole, root)) {
+            if (!checkSort()) return false;
+            setObject(array, hole, rootBar);
+            await drawBars(simCanvas.width, simCanvas.height);
+            if (isEqTo(rootBar && rootBar.color, SWAP_COLOR)) delete rootBar.color;
+        }
 
-        await shift(array, largest, hole);
-        hole = largest;
-        left = (hole << 1) + 1;
+        return true;
+    } finally {
+        while (window.recursionActiveStack.length > 0) {
+            popTreeNode();
+        }
     }
-
-    if (isNEQTo(hole, root)) {
-        if (!checkSort()) return false;
-        setObject(array, hole, rootBar);
-        await drawBars(simCanvas.width, simCanvas.height);
-        if (isEqTo(rootBar && rootBar.color, SWAP_COLOR)) delete rootBar.color;
-    }
-
-    return true;
 }

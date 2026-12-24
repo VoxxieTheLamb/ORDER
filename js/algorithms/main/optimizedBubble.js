@@ -9,15 +9,15 @@ async function optimizedBubbleSort(array){
             let b = array[j + 1];
             let aVal = getValue(array, j);
             let bVal = getValue(array, j + 1);
-            highlightCurrentBar(a);
-            highlightCurrentBar(b);
+            if (!overhead)highlightCurrentBar(a);
+            if (!overhead)highlightCurrentBar(b);
             if(isGrThan(aVal, bVal)){ 
                 await swap(array, j, j + 1);
                 hasSwapped = true;
             }
-            returnCurrentBar(a);
-            returnCurrentBar(b);
-            await drawBars(simCanvas.width, simCanvas.height);
+            if (!overhead)returnCurrentBar(a);
+            if (!overhead)returnCurrentBar(b);
+           if (!overhead) await drawBars(simCanvas.width, simCanvas.height);
             if(!checkSort()) return;
         }
         if(!hasSwapped) break;

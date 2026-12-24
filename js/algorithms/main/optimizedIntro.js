@@ -59,28 +59,45 @@ async function optimizedQuickSortStartHelper(array, lower = 0, upper = array.len
     while (isLeThan(lower, upper)) {
         window.loopCount++;
         if (!checkSort()) return;
+
         if (isLeThan(upper - lower, 10)) {
-            consoles.info(`Insertion Sort triggered. Partition size: ${upper - lower + 1}.`);
-            await optimizedInsertionSortHelper(array, lower, upper);
-            return;
+            pushTreeNode(`ins [${lower}..${upper}]`, lower, upper, 'insertion');
+            try {
+                consoles.info(`Insertion Sort triggered. Partition size: ${upper - lower + 1}.`);
+                await optimizedInsertionSortHelper(array, lower, upper);
+                return;
+            } finally {
+                popTreeNode();
+            }
         }
+
         if (isGEQTo(depth, depthLimit)) {
-            consoles.info(`Heap Sort triggered at depth ${depth}. Limit: ${depthLimit}.`);
-            await optimizedHeapSortHelper(array, lower, upper);
-            return;
+            pushTreeNode(`heap [${lower}..${upper}]`, lower, upper, 'heap');
+            try {
+                consoles.info(`Heap Sort triggered at depth ${depth}. Limit: ${depthLimit}.`);
+                await optimizedHeapSortHelper(array, lower, upper);
+                return;
+            } finally {
+                popTreeNode();
+            }
         }
-        
-        const pivotIdx = await optimizedSplitHelper(array, lower, upper);
-        if (isEqTo(pivotIdx, undefined)|| !checkSort()) return;
-        
-        consoles.info(`Quick Sort triggered. Current Depth: ${depth}. Limit: ${depthLimit}. Remaining Recursions: ${depthLimit - depth}`);
-        depth++;
-        if (isLeThan(pivotIdx - lower, upper - pivotIdx)) {
-            await optimizedQuickSortStartHelper(array, lower, pivotIdx - 1, depth, depthLimit);
-            lower = pivotIdx + 1;
-        } else {
-            await optimizedQuickSortStartHelper(array, pivotIdx + 1, upper, depth, depthLimit);
-            upper = pivotIdx - 1;
+
+        pushTreeNode(`quick [${lower}..${upper}]`, lower, upper, 'quick');
+        try {
+            const pivotIdx = await optimizedSplitHelper(array, lower, upper);
+            if (isEqTo(pivotIdx, undefined) || !checkSort()) return;
+
+            consoles.info(`Quick Sort triggered. Current Depth: ${depth}. Limit: ${depthLimit}. Remaining Recursions: ${depthLimit - depth}`);
+            depth++;
+            if (isLeThan(pivotIdx - lower, upper - pivotIdx)) {
+                await optimizedQuickSortStartHelper(array, lower, pivotIdx - 1, depth, depthLimit);
+                lower = pivotIdx + 1;
+            } else {
+                await optimizedQuickSortStartHelper(array, pivotIdx + 1, upper, depth, depthLimit);
+                upper = pivotIdx - 1;
+            }
+        } finally {
+            popTreeNode();
         }
     }
 }
@@ -154,7 +171,7 @@ async function optimizedInsertionSortHelper(array, low, high) {
             
             const currObj = getObject(array, j);
             if (isLEQTo(currObj.height, iVal)) break;
-            await shift(array, j, j + 1);
+            if (!overhead) await shift(array, j, j + 1);
             j--;
         }
         if (isNEQTo(j + 1, i)) {

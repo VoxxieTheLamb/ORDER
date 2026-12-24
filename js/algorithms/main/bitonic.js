@@ -29,3 +29,19 @@ async function bitonicSort(array) {
 
     await endSort(array);
 }
+async function bitonicSortRange(array, low, count, dir) {
+    const high = low + count - 1;
+    const isBase = isLEQTo(count, 1);
+    pushTreeNode(`bitonic [${low}..${high}]`, low, high, isBase ? 'base' : 'network');
+    try {
+        if (isBase || !checkSort()) return;
+        window.loopCount++;
+
+        const m = Math.floor(count / 2);
+        await bitonicSortRange(array, low, m, !dir);
+        await bitonicSortRange(array, low + m, count - m, dir);
+        await bitonicMergeRange(array, low, count, dir);
+    } finally {
+        popTreeNode();
+    }
+}

@@ -9,6 +9,7 @@
         'js/utilities/bar.js',
         
         'js/core/barCreator.js',
+        'js/core/sortHelpers.js',
         'js/core/helper.js',
         'js/utilities/resizer.js', // NOTE: This should only load once, it handles resizing both canvases to the correct dimensions
         'js/core/console.js',
@@ -21,6 +22,7 @@
         'js/core/complexity.js',
         'js/core/memoryAnalyzer.js',
         'js/core/caseLab.js',
+        'js/core/recursionTree.js',
         
         'js/algorithms/legacy/bubble.js',
         'js/algorithms/legacy/cocktail.js',

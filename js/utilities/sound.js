@@ -112,7 +112,7 @@ function sendSwap(value = 50, maxValue = 100) {
 function sendSurvive(value = 50, maxValue = 100) {
     const normalizedHeight = Math.max(0, Math.min(1, value / maxValue));
     
-    if (window.sortAudioMode === "synth") {
+    if (window.sortAudioMode === "synth" && (!overhead)) {
         playSynthBlip(normalizedHeight, 0.07, 'sine');
     } else {
         playFile("survive", normalizedHeight);
@@ -129,7 +129,7 @@ function sendEliminated(value = 50, maxValue = 100) {
     }
 }
 function sendComplete() {
-    if (window.sortAudioMode === "synth") {
+    if (window.sortAudioMode === "synth" && (!overhead)) {
         [0.2, 0.45, 0.7, 1.0].forEach((h, i) => {
             setTimeout(() => playSynthBlip(h, 0.15, 'sine', true), i * 60);
         });
@@ -166,7 +166,7 @@ function sendSys() {
 }
 
 function sendInfo() {
-    if (window.uiAudioMode === "synth") {
+    if (window.uiAudioMode === "synth" && (!overhead)) {
         playSynthBlip(0.65, 0.1, 'sine', true);
     } else {
         playFile("inform", 0.5);

@@ -9,15 +9,21 @@ async function mergeSort(array) {
 }
 
 async function mergeSortHelper(array, left, right) {
-    if (isGEQTo(left, right) || !checkSort()) return;
-    window.loopCount++;
+    const isBase = isGEQTo(left, right);
+    pushTreeNode(`merge [${left}..${right}]`, left, right, isBase ? 'base' : 'split');
+    try {
+        if (isBase || !checkSort()) return;
+        window.loopCount++;
 
-    const mid = (left + right) >>> 1;
-    await mergeSortHelper(array, left, mid);
-    await mergeSortHelper(array, mid + 1, right);
-    if (!checkSort()) return;
+        const mid = (left + right) >>> 1;
+        await mergeSortHelper(array, left, mid);
+        await mergeSortHelper(array, mid + 1, right);
+        if (!checkSort()) return;
 
-    await mergeRanges(array, left, mid, right);
+        await mergeRanges(array, left, mid, right);
+    } finally {
+        popTreeNode();
+    }
 }
 
 async function mergeRanges(array, left, mid, right) {

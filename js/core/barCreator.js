@@ -571,8 +571,10 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
     }
 }
 async function drawBars(canvasWidth, canvasHeight) {
-    renderBarsFrame(canvasWidth, canvasHeight);
-    await new Promise((resolve) => setTimeout(resolve, window.delay));
+    if(!overhead) {
+        renderBarsFrame(canvasWidth, canvasHeight);
+        await new Promise((resolve) => setTimeout(resolve, window.delay));
+    }
 }
 window.drawBars = drawBars;
 let oldBars = barAmount;

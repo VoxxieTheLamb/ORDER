@@ -3,7 +3,7 @@ const barInput = document.getElementById("barInput");
 
 function syncBarAmount(rawVal, commit = false) {
     const isBitonic = window.chosenSort === "Bitonic";
-    const maxLimit = isBitonic ? 512 : 500;
+    const maxLimit = isBitonic ? 512 : 5000;
     barSlider.max = maxLimit;
     barInput.max = maxLimit;
 
