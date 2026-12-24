@@ -23,142 +23,148 @@
     </script>
 </head>
 <body>
-    <section class="center">
-        <h1>ORDER</h1>
-        <canvas id="consoleCanvas"></canvas>
-        <canvas id="stableCanvas"></canvas>
-    </section>
-    <section class="center">
-        <button id="complexityBtn" class="btn-sleek">Complexity Lab</button>
-        <button id="memoryBtn" class="btn-sleek">Memory Analyzer</button>
-        <button id="caseLabBtn" class="btn-sleek">Case Lab</button>
-        <select id="caseDatasetSelect" class="modal-btn">
-            <option value="all">All Profiles (Compare)</option>
-            <option value="sorted">Sorted Input</option>
-            <option value="random">Random Input</option>
-            <option value="reversed">Reversed Input</option>
-            <option value="few-unique">Few Unique Input</option>
-        </select>
-        <button id="recursionTreeBtn" class="btn-sleek">Recursion Tree</button>
-        <button id="recurrenceBtn" class="btn-sleek">Recurrence Analyzer</button>
-        <button id="lowerBoundBtn" class="btn-sleek">Lower Bound Ref</button>
-        Overhead for Nerds
-        <label class="checkbox">
-            <input type="checkbox" id="stats-for-nerds" unchecked>
-            <span class="checkbox__box" aria-hidden="true"></span>
-        </label>
-    </section>
-    <section class="center">
-        <label for="sortSelect">Choose a Sorter:</label>
-        <label for="duplicateSlider">
-            Duplicate Groups: <span id="duplicateValue">Off (Unique)</span>
-        </label>
-        <button class="split-popup-trigger btn-sleek experimental-only" id="openSetupBtn" data-split-popup>Open Options</button>
-        <input type="range" id="duplicateSlider" min="0" max="20" value="1">
-        <button id="statsBtn" class="btn-sleek">Sort Averages (0)</button>
-        <div class="select-sleek-wrap">
-            <select name="sorts" id="sortSelect" class="select-sleek">
-                <option value="" disabled selected>--Please choose an option--</option>
-                
-                <optgroup label="Standard Sorts">
-                    <option value="Bitonic">Bitonic Sort</option>
-                    <option value="Bubble">Bubble Sort</option>
-                    <option value="Cocktail">Cocktail Sort</option>
-                    <option value="DoubleSelection">Double Selection Sort</option>
-                    <option value="Heap">Heap Sort</option>
-                    <option value="Merge">Merge Sort</option>
-                    <option value="Insertion">Insertion Sort</option>
-                    <option value="Intro">IntroSort</option>
-                    <option value="Quick">Quick Sort</option>
-                    <option value="Radix">Radix Sort</option>
-                    <option value="Selection">Selection Sort</option>
-                    <option value="Shell">Shell Sort</option>
-                </optgroup>
-                <optgroup label="Meme Sorts" class="experimental-only">
-                    <option value="Bogo">The Best Sort</option>
-                    <option value="AdvancedBogo">The Smart Sort</option>
-                    <option value="Stalin">Stalin Sort</option>
-                    <option value="Gnome">Gnome Sort</option>
-                    <option value="SolarBitflip">Miracle Sort</option>
-                </optgroup>
-                <optgroup label="Legacy Sorts" class="experimental-only">
-                    <option value="lBubble" class="experimental-only">Legacy Bubble Sort</option>
-                    <option value="lCocktail" class="experimental-only">Legacy Cocktail Sort</option>
-                    <option value="lInsertion" class="experimental-only">Legacy Insertion Sort</option>
-                    <option value="lHeap">Legacy Heap Sort</option>
-                    <option value="lIntro">Legacy IntroSort</option>
-                    <option value="lQuick" class="experimental-only">Legacy "Quick" Sort</option>
-                    <option value="lSelection" class="experimental-only">Legacy Selection Sort</option>
-                </optgroup>
+    <section class="gap">
+        <section class="center">
+            <h1>ORDER</h1>
+            <canvas id="consoleCanvas"></canvas>
+            <canvas id="stableCanvas"></canvas>
+        </section>
+        <section class="center">
+            <button id="complexityBtn" class="btn-sleek">Complexity Lab</button>
+            <button id="memoryBtn" class="btn-sleek">Memory Analyzer</button>
+            <button id="caseLabBtn" class="btn-sleek">Case Lab</button>
+            <select id="caseDatasetSelect" class="modal-btn">
+                <option value="all">All Profiles (Compare)</option>
+                <option value="sorted">Sorted Input</option>
+                <option value="random">Random Input</option>
+                <option value="reversed">Reversed Input</option>
+                <option value="few-unique">Few Unique Input</option>
             </select>
-        </div>
-        
-    </div>
-    <div class="slider-sleek-wrap">
-        <div class="slider-sleek-header">
-            <label class="slider-sleek-label" for="delay-setting">Delay (in Milliseconds)</label>
-            <output class="slider-sleek-value" id="delay">65ms</output>
-        </div>
-        <input
-        class="slider-sleek"
-        id="delaySlider"
-        type="range"
-        min="1"
-        max="500"
-        value="65"
-        style="--fill: 65%"
-        oninput="
-        this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
-        document.getElementById('delay').textContent = this.value + 'ms';
-        window.delay = this.value;
-        "
-        />
-        <div class="slider-sleek-header">
-            <label class="slider-sleek-label" for="barSlider">Bar Amount</label>
-            <div class="slider-sleek-value">
-                <input
-                type="number"
-                id="barInput"
-                class="bar-number-input"
-                min="1"
-                max="5000"
-                value="1"
-                />
-                <span>bars</span>
+            <button id="recursionTreeBtn" class="btn-sleek">Recursion Tree</button>
+            <button id="recurrenceBtn" class="btn-sleek">Recurrence Analyzer</button>
+            <button id="lowerBoundBtn" class="btn-sleek">Lower Bound Ref</button>
+        </section>
+        <section class="center">
+            <button id="consistencyBtn" class="btn-sleek">Consistency Score</button>
+        </section>
+        <section class="center">
+            Overhead for Nerds
+            <label class="checkbox">
+                <input type="checkbox" id="stats-for-nerds" unchecked>
+                <span class="checkbox__box" aria-hidden="true"></span>
+            </label>
+        </section>
+        <section class="center">
+            <label for="duplicateSlider">
+                Duplicate Groups: <span id="duplicateValue">Off (Unique)</span>
+            </label>
+            <button class="split-popup-trigger btn-sleek experimental-only" id="openSetupBtn" data-split-popup>Open Options</button>
+            <input type="range" id="duplicateSlider" min="0" max="20" value="1">
+            <button id="statsBtn" class="btn-sleek">Sort Averages (0)</button>
+            <label for="sortSelect">Choose a Sorter:</label>
+            <div class="select-sleek-wrap">
+                <select name="sorts" id="sortSelect" class="select-sleek">
+                    <option value="" disabled selected>--Please choose an option--</option>
+                    
+                    <optgroup label="Standard Sorts">
+                        <option value="Bitonic">Bitonic Sort</option>
+                        <option value="Bubble">Bubble Sort</option>
+                        <option value="Cocktail">Cocktail Sort</option>
+                        <option value="DoubleSelection">Double Selection Sort</option>
+                        <option value="Heap">Heap Sort</option>
+                        <option value="Merge">Merge Sort</option>
+                        <option value="Insertion">Insertion Sort</option>
+                        <option value="Intro">IntroSort</option>
+                        <option value="Quick">Quick Sort</option>
+                        <option value="Radix">Radix Sort</option>
+                        <option value="Selection">Selection Sort</option>
+                        <option value="Shell">Shell Sort</option>
+                    </optgroup>
+                    <optgroup label="Meme Sorts" class="experimental-only">
+                        <option value="Bogo">The Best Sort</option>
+                        <option value="AdvancedBogo">The Smart Sort</option>
+                        <option value="Stalin">Stalin Sort</option>
+                        <option value="Gnome">Gnome Sort</option>
+                        <option value="SolarBitflip">Miracle Sort</option>
+                    </optgroup>
+                    <optgroup label="Legacy Sorts" class="experimental-only">
+                        <option value="lBubble" class="experimental-only">Legacy Bubble Sort</option>
+                        <option value="lCocktail" class="experimental-only">Legacy Cocktail Sort</option>
+                        <option value="lInsertion" class="experimental-only">Legacy Insertion Sort</option>
+                        <option value="lHeap">Legacy Heap Sort</option>
+                        <option value="lIntro">Legacy IntroSort</option>
+                        <option value="lQuick" class="experimental-only">Legacy "Quick" Sort</option>
+                        <option value="lSelection" class="experimental-only">Legacy Selection Sort</option>
+                    </optgroup>
+                </select>
             </div>
         </div>
-        <input
-        class="slider-sleek"
-        id="barSlider"
-        type="range"
-        min="5"
-        max="5000"
-        value="65"
-        style="--fill: 12.8256%"
-        />
-        <div class="slider-sleek-header">
-            <label class="slider-sleek-label" for="delay-setting">Sfx Volume</label>
-            <output class="slider-sleek-value" id="vol">100%</output>
+        <div class="slider-sleek-wrap">
+            <div class="slider-sleek-header">
+                <label class="slider-sleek-label" for="delay-setting">Delay (in Milliseconds)</label>
+                <output class="slider-sleek-value" id="delay">65ms</output>
+            </div>
+            <input
+            class="slider-sleek"
+            id="delaySlider"
+            type="range"
+            min="1"
+            max="500"
+            value="65"
+            style="--fill: 65%"
+            oninput="
+            this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
+            document.getElementById('delay').textContent = this.value + 'ms';
+            window.delay = this.value;
+            "
+            />
+            <div class="slider-sleek-header">
+                <label class="slider-sleek-label" for="barSlider">Bar Amount</label>
+                <div class="slider-sleek-value">
+                    <input
+                    type="number"
+                    id="barInput"
+                    class="bar-number-input"
+                    min="1"
+                    max="5000"
+                    value="1"
+                    />
+                    <span>bars</span>
+                </div>
+            </div>
+            <input
+            class="slider-sleek"
+            id="barSlider"
+            type="range"
+            min="5"
+            max="5000"
+            value="65"
+            style="--fill: 12.8256%"
+            />
+            <div class="slider-sleek-header">
+                <label class="slider-sleek-label" for="delay-setting">Sfx Volume</label>
+                <output class="slider-sleek-value" id="vol">100%</output>
+            </div>
+            <input
+            class="slider-sleek"
+            id="volume-slider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="65"
+            style="--fill: 65%"
+            oninput="
+            this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
+            document.getElementById('vol').textContent = Math.round(this.value * 100) + '%';
+            window.sfxVol = this.value;
+            "
+            />
         </div>
-        <input
-        class="slider-sleek"
-        id="volume-slider"
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        value="65"
-        style="--fill: 65%"
-        oninput="
-        this.style.setProperty('--fill', ((this.value - this.min) / (this.max - this.min)) * 100 + '%');
-        document.getElementById('vol').textContent = Math.round(this.value * 100) + '%';
-        window.sfxVol = this.value;
-        "
-        />
-    </div>
-    <button id="shuffleBtn" class="btn-sleek">Shuffle System</button>
-    <button id="sortBtn" class="btn-sleek">Sort!</button>
-</section>
+        <button id="shuffleBtn" class="btn-sleek">Shuffle System</button>
+        <button id="sortBtn" class="btn-sleek">Sort!</button>
+        </section>
+    </section>
 <div class="settings-wrapper">
     <button id="settingsBtn" class="settings-btn" aria-label="Settings" aria-expanded="false">
         <svg class="gear-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -456,6 +462,27 @@
             </div>
         </div>
     </div>
+    <div id="consistencyModal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width: 880px;">
+        <div class="modal-header">
+            <h3>BENCHMARK CONSISTENCY &amp; REPEATABILITY SCORE (0–10)</h3>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <select id="consistencyMetricSelect" class="modal-btn">
+                    <option value="total">Total Ops (R+W)</option>
+                    <option value="comparisons">Comparisons</option>
+                    <option value="reads">Reads</option>
+                    <option value="writes">Writes</option>
+                </select>
+                <button id="closeConsistencyBtn" class="modal-btn">✕</button>
+            </div>
+        </div>
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+            <div id="consistencyCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
+            <canvas id="consistencyCanvas" style="width:100%; height:240px; border-radius:6px;"></canvas>
+            <div id="consistencyTableWrap" style="overflow-x:auto;"></div>
+        </div>
+    </div>
+</div>
 </div>
 </body>
 </html>

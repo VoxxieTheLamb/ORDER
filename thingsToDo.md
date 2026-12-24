@@ -7,12 +7,12 @@
 - [x] Memory Analyzer
 - [x] Best/Average/Worst Case Lab
 - [x] Recursion Tree <-- only here btw
-- [] Recurrence Analyzer
-- [] Lower Bound Reference
+- [x] Recurrence Analyzer
+- [x] Lower Bound Reference
 
 ### Phase 2 — Benchmarking
 - [x] Benchmark History
-- [ ] Consistency Score
+- [x] Consistency Score
 - [ ] Scaling Predictor
 - [ ] Performance Regression
 - [ ] Algorithm Profiler

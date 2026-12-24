@@ -8,6 +8,7 @@
         'js/utilities/experiments.js',
         'js/utilities/bar.js',
         'js/utilities/lowerEnd.js',
+        'js/utilities/consistency.js',
         
         'js/core/barCreator.js',
         'js/core/sortHelpers.js',
