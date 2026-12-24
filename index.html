@@ -27,6 +27,7 @@
         <h1>ORDER</h1>
         <canvas id="consoleCanvas"></canvas>
         <canvas id="stableCanvas"></canvas>
+        <button id="complexityBtn" class="btn-sleek">Complexity Lab</button>
     </section>
     <section class="center">
         <button id="shuffleBtn" class="btn-sleek">Shuffle System</button>
@@ -293,6 +294,27 @@
         </div>
         <div class="modal-body" id="statsModalBody">
             <!-- Mo3, Mo5, and Mo12 tables render here -->
+        </div>
+    </div>
+</div>
+<div id="complexityModal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width: 860px;">
+        <div class="modal-header">
+            <h3>THEORETICAL VS. EMPIRICAL COMPLEXITY</h3>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <select id="complexityAlgoSelect" class="modal-btn"></select>
+                <select id="complexityMetricSelect" class="modal-btn">
+                    <option value="total">Total Ops (R+W)</option>
+                    <option value="comparisons">Comparisons</option>
+                    <option value="reads">Reads</option>
+                    <option value="writes">Writes</option>
+                </select>
+                <button id="closeComplexityBtn" class="modal-btn">✕</button>
+            </div>
+        </div>
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+            <canvas id="complexityCanvas" style="width:100%; height:340px; border-radius:6px;"></canvas>
+            <div id="complexitySummary" style="font-size:12px; color:#94a3b8; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;"></div>
         </div>
     </div>
 </div>

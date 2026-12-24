@@ -18,6 +18,7 @@
         'js/core/terminal.js',
         'js/core/split.js',
         'js/core/comparisons.js',
+        'js/core/complexity.js',
         
         'js/algorithms/legacy/bubble.js',
         'js/algorithms/legacy/cocktail.js',

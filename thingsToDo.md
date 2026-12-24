@@ -3,7 +3,7 @@
 ### Phase 1 — Analysis
 - [x] Stability Checker
 - [x] Operation Breakdown
-- [ ] Complexity Analyzer
+- [x ] Complexity Analyzer
 - [ ] Memory Analyzer
 - [ ] Best/Average/Worst Case Lab
 - [ ] Recursion Tree
