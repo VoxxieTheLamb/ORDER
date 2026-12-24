@@ -61,6 +61,7 @@ async function swap(array, a, b) {
     if (barB && barB.color === SWAP_COLOR) delete array[a].color;
     if (barA && barA.color === SWAP_COLOR) delete array[b].color;
 }
+
 async function shift(array, fromIdx, toIdx) {
     if (!checkSort()) return;
     
@@ -153,9 +154,11 @@ function highlightReadBar(bar){
     bar.tempsC = bar.color;
     bar.color = "#ffe100";
 }
+
 function returnReadBar(bar){
     bar.color = bar.tempsC;
 }
+
 function returnCurrentBar(bar){
     bar.color = bar.tempC;
 }
@@ -173,6 +176,35 @@ function average(numbers) {
 }
 
 const toCamelCase = (str) => str ? str[0].toLowerCase() + str.slice(1) : "";
+
+const BYTES_PER_SLOT = 8;
+const BYTES_PER_FRAME = 48;
+
+function allocAux(slots = 1) {
+    window.auxBytes = (window.auxBytes || 0) + slots * BYTES_PER_SLOT;
+    if (window.auxBytes > (window.peakAuxBytes || 0)) {
+        window.peakAuxBytes = window.auxBytes;
+    }
+}
+
+function freeAux(slots = 1) {
+    window.auxBytes = Math.max(0, (window.auxBytes || 0) - slots * BYTES_PER_SLOT);
+}
+
+function enterFrame() {
+    window.recursionDepth = (window.recursionDepth || 0) + 1;
+    const totalNow = (window.auxBytes || 0) + window.recursionDepth * BYTES_PER_FRAME;
+    if (window.recursionDepth > (window.maxRecursionDepth || 0)) {
+        window.maxRecursionDepth = window.recursionDepth;
+    }
+    if (totalNow > (window.peakAuxBytes || 0)) {
+        window.peakAuxBytes = totalNow;
+    }
+}
+
+function exitFrame() {
+    window.recursionDepth = Math.max(0, (window.recursionDepth || 0) - 1);
+}
 
 const sortAlgorithms = {
     bubble: "optimizedBubbleSort",

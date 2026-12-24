@@ -19,6 +19,7 @@
         'js/core/split.js',
         'js/core/comparisons.js',
         'js/core/complexity.js',
+        'js/core/memoryAnalyzer.js',
         
         'js/algorithms/legacy/bubble.js',
         'js/algorithms/legacy/cocktail.js',

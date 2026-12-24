@@ -446,6 +446,8 @@ async function readAllSorts() {
         swaps: window.swapCount,
         comparisons: window.comparisonCount,
         loop: window.loopCount,
+        peakMemory: window.peakAuxBytes || 0,
+        maxDepth: window.maxRecursionDepth || 0,
         total: window.readCount + window.writeCount,
         delay: window.delay
     };
@@ -463,10 +465,9 @@ async function readAllSorts() {
     renderStatsModal();
     
     consoles.success(
-        `Sort: ${sortName} (#${totals.length})\nBar Count: ${run.bars}\nReads: ${run.reads} | Writes: ${run.writes}\nSwaps: ${run.swaps} | Comparisons: ${run.comparisons}\nLoops: ${run.loop}\nTotal Ops: ${run.total}\nMo3: ${mo3} | Mo5: ${mo5} | Mo12: ${mo12}`,
+        `Sort: ${sortName} (#${totals.length})\nBar Count: ${run.bars}\nReads: ${run.reads} | Writes: ${run.writes}\nSwaps: ${run.swaps} | Comparisons: ${run.comparisons}\nLoops: ${run.loop} | Peak Aux: ${run.peakMemory} B (Depth: ${run.maxDepth})\nTotal Ops: ${run.total}\nMo3: ${mo3} | Mo5: ${mo5} | Mo12: ${mo12}`,
         true
     );
 }
-
 
 consoles.system("System Initialized.")
