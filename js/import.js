@@ -9,6 +9,7 @@
         'js/utilities/bar.js',
         'js/utilities/lowerEnd.js',
         'js/utilities/consistency.js',
+        'js/utilities/prediction.js',
         
         'js/core/barCreator.js',
         'js/core/sortHelpers.js',

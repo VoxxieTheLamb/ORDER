@@ -46,6 +46,7 @@
         </section>
         <section class="center">
             <button id="consistencyBtn" class="btn-sleek">Consistency Score</button>
+            <button id="scalingBtn" class="btn-sleek">Scaling Predictor</button>
         </section>
         <section class="center">
             Overhead for Nerds
@@ -163,8 +164,8 @@
         </div>
         <button id="shuffleBtn" class="btn-sleek">Shuffle System</button>
         <button id="sortBtn" class="btn-sleek">Sort!</button>
-        </section>
     </section>
+</section>
 <div class="settings-wrapper">
     <button id="settingsBtn" class="settings-btn" aria-label="Settings" aria-expanded="false">
         <svg class="gear-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -463,26 +464,60 @@
         </div>
     </div>
     <div id="consistencyModal" class="modal-overlay hidden">
-    <div class="modal-content" style="max-width: 880px;">
-        <div class="modal-header">
-            <h3>BENCHMARK CONSISTENCY &amp; REPEATABILITY SCORE (0–10)</h3>
-            <div style="display:flex; gap:8px; align-items:center;">
-                <select id="consistencyMetricSelect" class="modal-btn">
-                    <option value="total">Total Ops (R+W)</option>
-                    <option value="comparisons">Comparisons</option>
-                    <option value="reads">Reads</option>
-                    <option value="writes">Writes</option>
-                </select>
-                <button id="closeConsistencyBtn" class="modal-btn">✕</button>
+        <div class="modal-content" style="max-width: 880px;">
+            <div class="modal-header">
+                <h3>BENCHMARK CONSISTENCY &amp; REPEATABILITY SCORE (0–10)</h3>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <select id="consistencyMetricSelect" class="modal-btn">
+                        <option value="total">Total Ops (R+W)</option>
+                        <option value="comparisons">Comparisons</option>
+                        <option value="reads">Reads</option>
+                        <option value="writes">Writes</option>
+                    </select>
+                    <button id="closeConsistencyBtn" class="modal-btn">✕</button>
+                </div>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+                <div id="consistencyCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
+                <canvas id="consistencyCanvas" style="width:100%; height:240px; border-radius:6px;"></canvas>
+                <div id="consistencyTableWrap" style="overflow-x:auto;"></div>
             </div>
         </div>
-        <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
-            <div id="consistencyCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
-            <canvas id="consistencyCanvas" style="width:100%; height:240px; border-radius:6px;"></canvas>
-            <div id="consistencyTableWrap" style="overflow-x:auto;"></div>
+    </div>
+    <div id="scalingModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 880px;">
+            <div class="modal-header">
+                <h3>EMPIRICAL SCALING &amp; EXTRAPOLATION PREDICTOR</h3>
+                <button id="closeScalingBtn" class="modal-btn">✕</button>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:#1E2433; padding:10px 12px; border-radius:6px; border:1px solid #2E374D;">
+                    <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:6px;">
+                        Algorithm
+                        <select id="scalingAlgoSelect" class="modal-btn"></select>
+                    </label>
+                    <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:6px;">
+                        Metric
+                        <select id="scalingMetricSelect" class="modal-btn">
+                            <option value="total">Total Ops (R+W)</option>
+                            <option value="comparisons">Comparisons</option>
+                            <option value="reads">Reads</option>
+                            <option value="writes">Writes</option>
+                        </select>
+                    </label>
+                    <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:6px;">
+                        Target n
+                        <input id="scalingTargetInput" type="number" min="10" max="1000000" step="10" value="1000" class="modal-btn" style="width:92px;" />
+                    </label>
+                    <button id="predictScalingBtn" class="modal-btn" style="margin-left:auto; border-color:#38bdf8; color:#38bdf8; font-weight:bold;">Predict Scaling</button>
+                </div>
+                <div id="scalingCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
+                <canvas id="scalingCanvas" style="width:100%; height:240px; border-radius:6px;"></canvas>
+                <div id="scalingTableWrap" style="overflow-x:auto;"></div>
+            </div>
         </div>
     </div>
-</div>
+    
 </div>
 </body>
 </html>
