@@ -4,11 +4,11 @@
 - [x] Stability Checker
 - [x] Operation Breakdown
 - [x] Complexity Analyzer
-- [ ] Memory Analyzer
-- [ ] Best/Average/Worst Case Lab
-- [ ] Recursion Tree
-- [ ] Recurrence Analyzer
-- [ ] Lower Bound Reference
+- [x] Memory Analyzer
+- [x] Best/Average/Worst Case Lab
+- [] Recursion Tree
+- [] Recurrence Analyzer
+- [] Lower Bound Reference
 
 ### Phase 2 — Benchmarking
 - [ ] Benchmark History

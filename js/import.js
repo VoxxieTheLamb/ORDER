@@ -20,6 +20,7 @@
         'js/core/comparisons.js',
         'js/core/complexity.js',
         'js/core/memoryAnalyzer.js',
+        'js/core/caseLab.js',
         
         'js/algorithms/legacy/bubble.js',
         'js/algorithms/legacy/cocktail.js',

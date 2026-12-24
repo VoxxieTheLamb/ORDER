@@ -31,6 +31,14 @@
     <section class="center">
         <button id="complexityBtn" class="btn-sleek">Complexity Lab</button>
         <button id="memoryBtn" class="btn-sleek">Memory Analyzer</button>
+        <button id="caseLabBtn" class="btn-sleek">Case Lab</button>
+        <select id="caseDatasetSelect" class="modal-btn">
+            <option value="all">All Profiles (Compare)</option>
+            <option value="sorted">Sorted Input</option>
+            <option value="random">Random Input</option>
+            <option value="reversed">Reversed Input</option>
+            <option value="few-unique">Few Unique Input</option>
+        </select>
     </section>
     <section class="center">
         <button id="shuffleBtn" class="btn-sleek">Shuffle System</button>
@@ -334,6 +342,39 @@
             <div id="memoryCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;"></div>
             <canvas id="memoryCanvas" style="width:100%; height:260px; border-radius:6px;"></canvas>
             <div id="memoryFooter" style="font-size:12px; color:#94a3b8; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+    </div>
+</div>
+<div id="caseLabModal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width: 900px;">
+        <div class="modal-header">
+            <h3>BEST / AVERAGE / WORST CASE LAB</h3>
+            <button id="closeCaseLabBtn" class="modal-btn">✕</button>
+        </div>
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:#1E2433; padding:10px 12px; border-radius:6px; border:1px solid #2E374D;">
+                <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:6px;">
+                    Algorithm
+                    <select id="caseAlgoSelect" class="modal-btn"></select>
+                </label>
+                <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:6px;">
+                    Dataset
+                    <select id="caseDatasetSelect" class="modal-btn">
+                        <option value="all">All Cases (Compare)</option>
+                        <option value="sorted">Sorted (Best)</option>
+                        <option value="random">Random (Average)</option>
+                        <option value="reversed">Reversed (Worst)</option>
+                        <option value="few-unique">Few Unique</option>
+                    </select>
+                </label>
+                <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:6px;">
+                    Bars
+                    <input id="caseBarInput" type="number" min="4" max="512" value="64" class="modal-btn" style="width:68px;" />
+                </label>
+                <button id="runCaseLabBtn" class="modal-btn" style="margin-left:auto; border-color:#38bdf8; color:#38bdf8; font-weight:bold;">Run Benchmark</button>
+            </div>
+            <canvas id="caseLabCanvas" style="width:100%; height:260px; border-radius:6px;"></canvas>
+            <div id="caseResultsWrap" style="overflow-x:auto;"></div>
         </div>
     </div>
 </div>
