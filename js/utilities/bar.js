@@ -2,9 +2,18 @@ const barSlider = document.getElementById("barSlider");
 const barInput = document.getElementById("barInput");
 
 function syncBarAmount(rawVal, commit = false) {
+    const isBitonic = window.chosenSort === "Bitonic";
+    const maxLimit = isBitonic ? 512 : 500;
+    barSlider.max = maxLimit;
+    barInput.max = maxLimit;
+
     let val = parseInt(rawVal, 10);
     if (isNaN(val)) val = Number(window.bars) || 65;
-    val = Math.max(1, Math.min(500, val));
+    val = Math.max(1, Math.min(maxLimit, val));
+
+    if (isBitonic && commit) {
+        val = snapToNearestPo2(val);
+    }
 
     window.bars = val;
     barSlider.value = val;
@@ -13,7 +22,6 @@ function syncBarAmount(rawVal, commit = false) {
     const fillPct = ((val - barSlider.min) / (barSlider.max - barSlider.min)) * 100;
     barSlider.style.setProperty("--fill", `${fillPct}%`);
 }
-
 barSlider.addEventListener("input", (e) => {
     syncBarAmount(e.target.value, true);
 });

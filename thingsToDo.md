@@ -2,7 +2,7 @@
 
 ### Phase 1 — Analysis
 - [x] Stability Checker
-- [ ] Operation Breakdown
+- [x] Operation Breakdown
 - [ ] Complexity Analyzer
 - [ ] Memory Analyzer
 - [ ] Best/Average/Worst Case Lab

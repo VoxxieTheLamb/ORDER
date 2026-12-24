@@ -28,13 +28,13 @@
         'js/algorithms/legacy/quick.js',
         'js/algorithms/legacy/heap.js',
         'js/algorithms/legacy/intro.js',
-
+        
         'js/algorithms/meme/bogo.js',
         'js/algorithms/meme/advBogo.js',
         'js/algorithms/meme/gnome.js',
         'js/algorithms/meme/stalin.js',
         'js/algorithms/meme/solarBitflip.js',
-
+        
         'js/algorithms/main/optimizedBubble.js',
         'js/algorithms/main/optimizedCocktail.js',
         'js/algorithms/main/optimizedSelection.js',
@@ -42,6 +42,9 @@
         'js/algorithms/main/optimizedQuick.js',
         'js/algorithms/main/optimizedHeap.js',
         'js/algorithms/main/optimizedIntro.js',
+        'js/algorithms/main/merge.js',
+        'js/algorithms/main/radix.js',
+        'js/algorithms/main/bitonic.js',
         
         
     ];

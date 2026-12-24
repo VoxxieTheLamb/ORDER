@@ -56,19 +56,19 @@ async function swap(array, a, b) {
         const maxVal = window.maxValue || simCanvas.height;
         sendSwap(array[a].height, maxVal);
     }
-
+    
     await drawBars(simCanvas.width, simCanvas.height);
     if (barB && barB.color === SWAP_COLOR) delete array[a].color;
     if (barA && barA.color === SWAP_COLOR) delete array[b].color;
 }
 async function shift(array, fromIdx, toIdx) {
     if (!checkSort()) return;
-
+    
     const bar = array[fromIdx];
     window.readCount++;
     window.writeCount++;
     window.swapCount++;
-
+    
     if (bar) {
         const prevTimer = activeReadTimers.get(bar);
         if (prevTimer) {
@@ -77,14 +77,14 @@ async function shift(array, fromIdx, toIdx) {
         }
         bar.color = SWAP_COLOR;
     }
-
+    
     array[toIdx] = bar;
-
+    
     sendSwap();
     if (!checkSort()) return;
     await drawBars(simCanvas.width, simCanvas.height);
     if (!checkSort()) return;
-
+    
     if (bar && bar.color === SWAP_COLOR) {
         delete bar.color;
     }
@@ -129,12 +129,12 @@ async function shuffle(array) {
         delete barA.color;
         delete barB.color;
     }
-
+    
     for (let j = array.length - 1; j >= 0; j--) {
         array[j].pos = j;
         delete array[j].color;
     }
-
+    
     window.readCount = 0;
     window.writeCount = 0;
     await drawBars(simCanvas.width, simCanvas.height);
@@ -195,7 +195,10 @@ const sortAlgorithms = {
     lHeap: "heapSort",
     stalin: "stalinSort",
     gnome: "gnomeSort",
-    solarBitflip: "solarBitflipSort"
+    solarBitflip: "solarBitflipSort",
+    merge: "mergeSort",
+    radix: "radixSort",
+    bitonic: "bitonicSort"
 };
 
 window.sorters = new Proxy(sortAlgorithms, {
