@@ -41,6 +41,7 @@
         </select>
         <button id="recursionTreeBtn" class="btn-sleek">Recursion Tree</button>
         <button id="recurrenceBtn" class="btn-sleek">Recurrence Analyzer</button>
+        <button id="lowerBoundBtn" class="btn-sleek">Lower Bound Ref</button>
         Overhead for Nerds
         <label class="checkbox">
             <input type="checkbox" id="stats-for-nerds" unchecked>
@@ -433,6 +434,25 @@
                 <div id="recurrenceCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
                 <canvas id="recurrenceCanvas" style="width:100%; height:240px; border-radius:6px;"></canvas>
                 <div id="recurrenceNote" style="font-size:12px; color:#94a3b8; background:#1E2433; padding:10px 12px; border-radius:6px; border:1px solid #2E374D;"></div>
+            </div>
+        </div>
+    </div>
+    <div id="lowerBoundModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 880px;">
+            <div class="modal-header">
+                <h3>INFORMATION-THEORETIC LOWER BOUND REFERENCE</h3>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:6px;">
+                        Reference n
+                        <input id="lbBarInput" type="number" min="2" max="512" value="64" class="modal-btn" style="width:68px;" />
+                    </label>
+                    <button id="closeLowerBoundBtn" class="modal-btn">✕</button>
+                </div>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+                <div id="lbCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
+                <canvas id="lowerBoundCanvas" style="width:100%; height:250px; border-radius:6px;"></canvas>
+                <div id="lbTableWrap" style="overflow-x:auto;"></div>
             </div>
         </div>
     </div>

@@ -7,6 +7,7 @@
         'js/utilities/popup.js',
         'js/utilities/experiments.js',
         'js/utilities/bar.js',
+        'js/utilities/lowerEnd.js',
         
         'js/core/barCreator.js',
         'js/core/sortHelpers.js',
