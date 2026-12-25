@@ -47,6 +47,7 @@
         <section class="center">
             <button id="consistencyBtn" class="btn-sleek">Consistency Score</button>
             <button id="scalingBtn" class="btn-sleek">Scaling Predictor</button>
+            <button id="regressionBtn" class="btn-sleek">Regression Detector</button>
         </section>
         <section class="center">
             Overhead for Nerds
@@ -517,7 +518,34 @@
             </div>
         </div>
     </div>
-    
+    <div id="regressionModal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width: 900px;">
+        <div class="modal-header">
+            <h3>PERFORMANCE REGRESSION &amp; VERSION DIFF DETECTOR</h3>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <select id="regMetricSelect" class="modal-btn">
+                    <option value="total">Total Ops (R+W)</option>
+                    <option value="comparisons">Comparisons</option>
+                    <option value="reads">Reads</option>
+                    <option value="writes">Writes</option>
+                </select>
+                <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:4px;">
+                    Threshold %
+                    <input id="regThresholdInput" type="number" min="1" max="100" step="1" value="5" class="modal-btn" style="width:56px;" />
+                </label>
+                <button id="uploadBaselineBtn" class="modal-btn" style="border-color:#38bdf8; color:#38bdf8;">Load Baseline JSON</button>
+                <button id="clearBaselineBtn" class="modal-btn hidden">Clear Baseline</button>
+                <input type="file" id="baselineJsonInput" accept=".json,application/json" class="hidden" />
+                <button id="closeRegressionBtn" class="modal-btn">✕</button>
+            </div>
+        </div>
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+            <div id="regCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
+            <canvas id="regressionCanvas" style="width:100%; height:240px; border-radius:6px;"></canvas>
+            <div id="regTableWrap" style="overflow-x:auto;"></div>
+        </div>
+    </div>
+</div>
 </div>
 </body>
 </html>

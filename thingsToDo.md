@@ -13,9 +13,9 @@
 ### Phase 2 — Benchmarking
 - [x] Benchmark History
 - [x] Consistency Score
-- [ ] Scaling Predictor
-- [ ] Performance Regression
-- [ ] Algorithm Profiler
+- [x] Scaling Predictor
+- [x] Performance Regression
+- [] Algorithm Profiler
 
 ### Phase 3 — Visualization
 - [ ] Dual Visualization
