@@ -1,27 +1,41 @@
-async function optimizedBubbleSort(array){
-    let hasSwapped = false;
-    for(let idx = 0; idx < array.length - 1; idx++){
+async function optimizedBubbleSort(array) {
+    let unsortedEnd = array.length - 1;
+    const width = simCanvas.width;
+    const height = simCanvas.height;
+
+    while (unsortedEnd > 0) {
         window.loopCount++;
-        hasSwapped = false;
-        for(let j = 0; j < (array.length - 1) - idx; j++){
+        let lastSwap = -1;
+
+        for (let j = 0; j < unsortedEnd; j++) {
             window.loopCount++;
-            let a = array[j];
-            let b = array[j + 1];
-            let aVal = getValue(array, j);
-            let bVal = getValue(array, j + 1);
-            if (!overhead)highlightCurrentBar(a);
-            if (!overhead)highlightCurrentBar(b);
-            if(isGrThan(aVal, bVal)){ 
-                await swap(array, j, j + 1);
-                hasSwapped = true;
+            const a = array[j];
+            const b = array[j + 1];
+            const aVal = getValue(array, j);
+            const bVal = getValue(array, j + 1);
+
+            if (!overhead) {
+                highlightCurrentBar(a);
+                highlightCurrentBar(b);
             }
-            if (!overhead)returnCurrentBar(a);
-            if (!overhead)returnCurrentBar(b);
-           if (!overhead) await drawBars(simCanvas.width, simCanvas.height);
-            if(!checkSort()) return;
+
+            if (isGrThan(aVal, bVal)) {
+                await swap(array, j, j + 1);
+                lastSwap = j;
+            }
+
+            if (!overhead) {
+                returnCurrentBar(a);
+                returnCurrentBar(b);
+                await drawBars(width, height);
+            }
+
+            if (!checkSort()) return;
         }
-        if(!hasSwapped) break;
+
+        if (lastSwap === -1) break;
+        unsortedEnd = lastSwap;
     }
-    await endSort(array);
-    if(!checkSort()) return;
+
+    if (checkSort()) await endSort(array);
 }

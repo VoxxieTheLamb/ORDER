@@ -116,6 +116,36 @@ window.addEventListener("touchend", () => {
     handleDragEnd();
 });
 
+let cachedScanlines = null;
+let lastScanlineDims = "";
+
+function getScanlinesCanvas(width, height) {
+    const dims = `${width}x${height}`;
+    if (cachedScanlines && lastScanlineDims === dims) return cachedScanlines;
+    
+    cachedScanlines = document.createElement('canvas');
+    cachedScanlines.width = width;
+    cachedScanlines.height = height;
+    const ctx = cachedScanlines.getContext('2d');
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
+    for (let y = 0; y < height; y += 4) {
+        ctx.fillRect(0, y, width, 1);
+    }
+    lastScanlineDims = dims;
+    return cachedScanlines;
+}
+
+const sleep = (ms) => ms <= 0 
+? new Promise(r => requestAnimationFrame(r)) 
+: new Promise(r => setTimeout(r, ms));
+
+async function drawBars(canvasWidth, canvasHeight) {
+    if (!overhead) {
+        renderBarsFrame(canvasWidth, canvasHeight);
+        await sleep(window.delay);
+    }
+}
+
 function renderBarsFrame(canvasWidth, canvasHeight) {
     sctx.clearRect(0, 0, canvasWidth, canvasHeight);
     const style = window.barStyle || 'bars';
@@ -124,34 +154,35 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
     const theme = window.getThemeColors ? window.getThemeColors() : { accent: NORMAL_COLOR, surface: '#111827', text: '#ffffff', border: '#334155' };
     const defaultColor = NORMAL_COLOR;
     const n = barArray.length;
+    if (n === 0) return;
+    
     const barWidth = (canvasWidth - gap * (n - 1)) / n;
+    const stepX = barWidth + gap;
+    const useRoundRect = barWidth > 3.5 && sctx.roundRect; 
     
     sctx.save();
     if (expGlitchBurst) {
         sctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 4);
     }
     
-    const getBarStateColor = (bar) => {
-        if (bar.color === SWAP_COLOR || bar.color === READ_COLOR) return bar.color;
-        return null;
-    };
+    const getBarStateColor = (bar) => (bar.color === SWAP_COLOR || bar.color === READ_COLOR) ? bar.color : null;
     
-    const getColor = (bar, stateColor, alpha = 1) => {
+    const getColor = (bar, stateColor) => {
         if (stateColor) return stateColor;
         if (style === 'spectrum') {
-            const hue = Math.round((bar.height / 100) * 300);
-            return `hsla(${hue}, 85%, 55%, ${alpha})`;
+            return `hsl(${(bar.height * 3) | 0}, 85%, 55%)`;
         }
         return defaultColor;
     };
     
     if (style === 'lines' || style === 'wave' || style === 'horizon') {
+        const usableH = canvasHeight - 20;
+        const halfBar = barWidth / 2;
+        
         sctx.beginPath();
         for (let i = 0; i < n; i++) {
-            const bar = barArray[i];
-            const barHeight = (bar.height / 100) * (canvasHeight - 20);
-            const x = barWidth * i + gap * i + barWidth / 2;
-            const y = canvasHeight - barHeight;
+            const x = stepX * i + halfBar;
+            const y = canvasHeight - (barArray[i].height / 100) * usableH;
             if (i === 0) {
                 if (style === 'wave') sctx.moveTo(x, canvasHeight);
                 sctx.lineTo(x, y);
@@ -161,8 +192,7 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
         }
         
         if (style === 'wave') {
-            const lastX = barWidth * (n - 1) + gap * (n - 1) + barWidth / 2;
-            sctx.lineTo(lastX, canvasHeight);
+            sctx.lineTo(stepX * (n - 1) + halfBar, canvasHeight);
             sctx.closePath();
             sctx.globalAlpha = 0.35;
             sctx.fillStyle = defaultColor;
@@ -175,130 +205,125 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
         sctx.stroke();
         
         if (style === 'horizon') {
+            sctx.beginPath();
+            sctx.strokeStyle = theme.border;
+            sctx.lineWidth = 1;
             for (let i = 0; i < n; i++) {
-                const bar = barArray[i];
-                const barHeight = (bar.height / 100) * (canvasHeight - 20);
-                const x = barWidth * i + gap * i + barWidth / 2;
-                const y = canvasHeight - barHeight;
-                const stateColor = getBarStateColor(bar);
-                
-                sctx.beginPath();
-                sctx.moveTo(x, y);
-                sctx.lineTo(x, canvasHeight);
-                sctx.strokeStyle = stateColor || theme.border;
-                sctx.lineWidth = 1;
-                sctx.stroke();
-                
-                sctx.beginPath();
-                sctx.arc(x, y, 3, 0, Math.PI * 2);
-                sctx.fillStyle = stateColor || defaultColor;
-                sctx.fill();
-            }
-        } else {
-            for (let i = 0; i < n; i++) {
-                const stateColor = getBarStateColor(barArray[i]);
-                if (stateColor) {
-                    const barHeight = (barArray[i].height / 100) * (canvasHeight - 20);
-                    const x = barWidth * i + gap * i + barWidth / 2;
-                    const y = canvasHeight - barHeight;
-                    sctx.beginPath();
-                    sctx.arc(x, y, 4.5, 0, Math.PI * 2);
-                    sctx.fillStyle = stateColor;
-                    sctx.fill();
+                if (!getBarStateColor(barArray[i])) {
+                    const x = stepX * i + halfBar;
+                    const y = canvasHeight - (barArray[i].height / 100) * usableH;
+                    sctx.moveTo(x, y);
+                    sctx.lineTo(x, canvasHeight);
                 }
+            }
+            sctx.stroke();
+            
+            sctx.beginPath();
+            sctx.fillStyle = defaultColor;
+            for (let i = 0; i < n; i++) {
+                if (!getBarStateColor(barArray[i])) {
+                    const x = stepX * i + halfBar;
+                    const y = canvasHeight - (barArray[i].height / 100) * usableH;
+                    sctx.moveTo(x + 3, y);
+                    sctx.arc(x, y, 3, 0, Math.PI * 2);
+                }
+            }
+            sctx.fill();
+        }
+        
+        const dotRadius = style === 'horizon' ? 3 : 4.5;
+        for (let i = 0; i < n; i++) {
+            const stateColor = getBarStateColor(barArray[i]);
+            if (stateColor) {
+                const x = stepX * i + halfBar;
+                const y = canvasHeight - (barArray[i].height / 100) * usableH;
+                if (style === 'horizon') {
+                    sctx.beginPath();
+                    sctx.moveTo(x, y);
+                    sctx.lineTo(x, canvasHeight);
+                    sctx.strokeStyle = stateColor;
+                    sctx.lineWidth = 1;
+                    sctx.stroke();
+                }
+                sctx.beginPath();
+                sctx.arc(x, y, dotRadius, 0, Math.PI * 2);
+                sctx.fillStyle = stateColor;
+                sctx.fill();
             }
         }
     } else if (
-        style === 'radial' ||
-        style === 'circular-dots' ||
-        style === 'spiral' ||
-        style === 'hoops' ||
-        style === 'disparity-chords' ||
-        style === 'polar-rose' ||
-        style === 'vortex' ||
-        style === 'radar'
+        style === 'radial' || style === 'circular-dots' || style === 'spiral' ||
+        style === 'hoops' || style === 'disparity-chords' || style === 'polar-rose' ||
+        style === 'vortex' || style === 'radar'
     ) {
         const cx = canvasWidth / 2;
         const cy = canvasHeight / 2;
         const maxRadius = Math.min(cx, cy) - 16;
         const innerRadius = maxRadius * 0.22;
+        const twoPiOverN = (Math.PI * 2) / n;
+        const halfPi = Math.PI / 2;
         
         if (style === 'radar') {
             sctx.strokeStyle = theme.border;
             sctx.lineWidth = 1;
+            sctx.beginPath();
             for (let r = 0.25; r <= 1; r += 0.25) {
-                sctx.beginPath();
-                sctx.arc(cx, cy, maxRadius * r, 0, Math.PI * 2);
-                sctx.stroke();
+                const rad = maxRadius * r;
+                sctx.moveTo(cx + rad, cy);
+                sctx.arc(cx, cy, rad, 0, Math.PI * 2);
             }
+            sctx.stroke();
         }
         
         for (let i = 0; i < n; i++) {
             const bar = barArray[i];
-            const angle = (i / n) * Math.PI * 2 - Math.PI / 2;
-            const len = (bar.height / 100) * (maxRadius - innerRadius);
+            const angle = i * twoPiOverN - halfPi;
+            const cosA = Math.cos(angle);
+            const sinA = Math.sin(angle);
+            const normH = bar.height / 100;
+            const len = normH * (maxRadius - innerRadius);
             const stateColor = getBarStateColor(bar);
-            const color = getColor(bar, stateColor);
             
             if (style === 'radial') {
-                const x1 = cx + Math.cos(angle) * innerRadius;
-                const y1 = cy + Math.sin(angle) * innerRadius;
-                const x2 = cx + Math.cos(angle) * (innerRadius + len);
-                const y2 = cy + Math.sin(angle) * (innerRadius + len);
-                
                 sctx.beginPath();
-                sctx.moveTo(x1, y1);
-                sctx.lineTo(x2, y2);
-                sctx.strokeStyle = color;
+                sctx.moveTo(cx + cosA * innerRadius, cy + sinA * innerRadius);
+                sctx.lineTo(cx + cosA * (innerRadius + len), cy + sinA * (innerRadius + len));
+                sctx.strokeStyle = getColor(bar, stateColor);
                 sctx.lineWidth = Math.max(2, (Math.PI * 2 * innerRadius) / n - 1);
                 sctx.stroke();
             } else if (style === 'spiral') {
-                const expectedAngle = (bar.height / 100) * Math.PI * 2 - Math.PI / 2;
+                const expectedAngle = normH * Math.PI * 2 - halfPi;
                 const diff = Math.abs(Math.atan2(Math.sin(angle - expectedAngle), Math.cos(angle - expectedAngle)));
-                const accuracy = 1 - diff / Math.PI;
-                const r = maxRadius * 0.15 + accuracy * (maxRadius * 0.85);
-                const x = cx + Math.cos(angle) * r;
-                const y = cy + Math.sin(angle) * r;
-                
+                const r = maxRadius * 0.15 + (1 - diff / Math.PI) * (maxRadius * 0.85);
                 sctx.beginPath();
-                sctx.arc(x, y, Math.max(2.5, Math.min(5, (maxRadius / n) * 1.6)), 0, Math.PI * 2);
-                sctx.fillStyle = stateColor || `hsl(${Math.round((bar.height / 100) * 300)}, 85%, 55%)`;
+                sctx.arc(cx + cosA * r, cy + sinA * r, Math.max(2.5, Math.min(5, (maxRadius / n) * 1.6)), 0, Math.PI * 2);
+                sctx.fillStyle = stateColor || `hsl(${(normH * 300) | 0}, 85%, 55%)`;
                 sctx.fill();
             } else if (style === 'disparity-chords') {
-                const targetAngle = (1 - bar.height / 100) * Math.PI * 2 - Math.PI / 2;
-                const x1 = cx + Math.cos(angle) * maxRadius;
-                const y1 = cy + Math.sin(angle) * maxRadius;
-                const x2 = cx + Math.cos(targetAngle) * maxRadius;
-                const y2 = cy + Math.sin(targetAngle) * maxRadius;
-                
+                const targetAngle = (1 - normH) * Math.PI * 2 - halfPi;
                 sctx.beginPath();
-                sctx.moveTo(x1, y1);
-                sctx.quadraticCurveTo(cx, cy, x2, y2);
-                sctx.strokeStyle = stateColor || `hsla(${Math.round((bar.height / 100) * 300)}, 80%, 55%, 0.65)`;
+                sctx.moveTo(cx + cosA * maxRadius, cy + sinA * maxRadius);
+                sctx.quadraticCurveTo(cx, cy, cx + Math.cos(targetAngle) * maxRadius, cy + Math.sin(targetAngle) * maxRadius);
+                sctx.strokeStyle = stateColor || `hsla(${(normH * 300) | 0}, 80%, 55%, 0.65)`;
                 sctx.lineWidth = stateColor ? 2.5 : 1.25;
                 sctx.stroke();
             } else if (style === 'polar-rose') {
-                const petals = Math.abs(Math.cos(angle * 4));
-                const r = innerRadius * 0.4 + (bar.height / 100) * maxRadius * 0.9 * (0.35 + 0.65 * petals);
-                const x = cx + Math.cos(angle) * r;
-                const y = cy + Math.sin(angle) * r;
+                const r = innerRadius * 0.4 + normH * maxRadius * 0.9 * (0.35 + 0.65 * Math.abs(Math.cos(angle * 4)));
                 sctx.beginPath();
-                sctx.arc(x, y, Math.max(2.5, Math.min(5, (maxRadius / n) * 1.6)), 0, Math.PI * 2);
-                sctx.fillStyle = stateColor || `hsl(${Math.round((bar.height / 100) * 300)}, 85%, 58%)`;
+                sctx.arc(cx + cosA * r, cy + sinA * r, Math.max(2.5, Math.min(5, (maxRadius / n) * 1.6)), 0, Math.PI * 2);
+                sctx.fillStyle = stateColor || `hsl(${(normH * 300) | 0}, 85%, 58%)`;
                 sctx.fill();
             } else if (style === 'vortex') {
-                const twist = (bar.height / 100) * Math.PI * 1.5;
+                const twist = normH * Math.PI * 1.5;
                 const r = (i / n) * maxRadius;
-                const x = cx + Math.cos(angle + twist) * r;
-                const y = cy + Math.sin(angle + twist) * r;
                 sctx.beginPath();
-                sctx.arc(x, y, Math.max(2.5, Math.min(5.5, (maxRadius / n) * 1.8)), 0, Math.PI * 2);
-                sctx.fillStyle = stateColor || `hsl(${Math.round((bar.height / 100) * 300)}, 85%, 55%)`;
+                sctx.arc(cx + Math.cos(angle + twist) * r, cy + Math.sin(angle + twist) * r, Math.max(2.5, Math.min(5.5, (maxRadius / n) * 1.8)), 0, Math.PI * 2);
+                sctx.fillStyle = stateColor || `hsl(${(normH * 300) | 0}, 85%, 55%)`;
                 sctx.fill();
             } else if (style === 'radar') {
-                const r = (bar.height / 100) * maxRadius;
-                const x = cx + Math.cos(angle) * r;
-                const y = cy + Math.sin(angle) * r;
+                const r = normH * maxRadius;
+                const x = cx + cosA * r;
+                const y = cy + sinA * r;
                 sctx.beginPath();
                 sctx.moveTo(cx, cy);
                 sctx.lineTo(x, y);
@@ -312,62 +337,98 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
                 sctx.fillStyle = stateColor || defaultColor;
                 sctx.fill();
             } else if (style === 'hoops') {
-                const ringRadius = ((i + 1) / n) * maxRadius;
                 sctx.beginPath();
-                sctx.arc(cx, cy, ringRadius, 0, Math.PI * 2);
-                sctx.strokeStyle = stateColor || `hsl(${Math.round((bar.height / 100) * 300)}, 80%, 52%)`;
+                sctx.arc(cx, cy, ((i + 1) / n) * maxRadius, 0, Math.PI * 2);
+                sctx.strokeStyle = stateColor || `hsl(${(normH * 300) | 0}, 80%, 52%)`;
                 sctx.lineWidth = Math.max(1.5, (maxRadius / n) * 0.75);
                 sctx.stroke();
             } else {
                 const r = innerRadius + len;
-                const x = cx + Math.cos(angle) * r;
-                const y = cy + Math.sin(angle) * r;
                 sctx.beginPath();
-                sctx.arc(x, y, Math.max(2.5, Math.min(5, (maxRadius / n) * 1.5)), 0, Math.PI * 2);
-                sctx.fillStyle = color;
+                sctx.arc(cx + cosA * r, cy + sinA * r, Math.max(2.5, Math.min(5, (maxRadius / n) * 1.5)), 0, Math.PI * 2);
+                sctx.fillStyle = getColor(bar, stateColor);
                 sctx.fill();
             }
         }
     } else if (style === 'tiles') {
+        
         const cols = Math.ceil(Math.sqrt(n * (canvasWidth / canvasHeight)));
         const rows = Math.ceil(n / cols);
         const tileW = (canvasWidth - gap * (cols - 1)) / cols;
         const tileH = (canvasHeight - gap * (rows - 1)) / rows;
+        const roundTiles = tileW > 4 && tileH > 4 && sctx.roundRect;
         for (let i = 0; i < n; i++) {
             const bar = barArray[i];
-            const col = i % cols;
-            const row = Math.floor(i / cols);
-            const x = col * (tileW + gap);
-            const y = row * (tileH + gap);
+            const x = (i % cols) * (tileW + gap);
+            const y = Math.floor(i / cols) * (tileH + gap);
             const stateColor = getBarStateColor(bar);
-            sctx.beginPath();
-            sctx.roundRect(x, y, tileW, tileH, 3);
-            if (stateColor) {
-                sctx.fillStyle = stateColor;
+            sctx.fillStyle = stateColor || `hsl(${(bar.height * 2.8) | 0}, 80%, 52%)`;
+            if (roundTiles) {
+                sctx.beginPath();
+                sctx.roundRect(x, y, tileW, tileH, 3);
+                sctx.fill();
             } else {
-                const hue = Math.round((bar.height / 100) * 280);
-                sctx.fillStyle = `hsl(${hue}, 80%, 52%)`;
+                sctx.fillRect(x, y, tileW, tileH);
             }
-            sctx.fill();
         }
     } else if (style === 'pyramid') {
         const rowHeight = (canvasHeight - gap * (n - 1)) / n;
+        const usableW = canvasWidth - 20;
+        const h = Math.max(1.5, rowHeight);
         for (let i = 0; i < n; i++) {
             const bar = barArray[i];
-            const rowWidth = (bar.height / 100) * (canvasWidth - 20);
+            const rowWidth = (bar.height / 100) * usableW;
             const x = (canvasWidth - rowWidth) / 2;
             const y = i * (rowHeight + gap);
             const stateColor = getBarStateColor(bar);
-            sctx.beginPath();
-            sctx.roundRect(x, y, rowWidth, Math.max(1.5, rowHeight), 2);
-            sctx.fillStyle = stateColor || `hsl(${Math.round((bar.height / 100) * 300)}, 80%, 55%)`;
-            sctx.fill();
+            sctx.fillStyle = stateColor || `hsl(${(bar.height * 3) | 0}, 80%, 55%)`;
+            if (h > 3 && sctx.roundRect) {
+                sctx.beginPath();
+                sctx.roundRect(x, y, rowWidth, h, 2);
+                sctx.fill();
+            } else {
+                sctx.fillRect(x, y, rowWidth, h);
+            }
+        }
+    } else if (style === 'bars') {
+        sctx.fillStyle = defaultColor;
+        sctx.beginPath();
+        for (let i = 0; i < n; i++) {
+            const bar = barArray[i];
+            if (!getBarStateColor(bar)) {
+                const barHeight = (bar.height / 100) * canvasHeight;
+                const x = stepX * i;
+                const y = canvasHeight - barHeight;
+                if (useRoundRect) {
+                    sctx.roundRect(x, y, barWidth, barHeight, 2);
+                } else {
+                    sctx.rect(x, y, barWidth, barHeight);
+                }
+            }
+        }
+        sctx.fill();
+        for (let i = 0; i < n; i++) {
+            const bar = barArray[i];
+            const stateColor = getBarStateColor(bar);
+            if (stateColor) {
+                const barHeight = (bar.height / 100) * canvasHeight;
+                const x = stepX * i;
+                const y = canvasHeight - barHeight;
+                sctx.fillStyle = stateColor;
+                if (useRoundRect) {
+                    sctx.beginPath();
+                    sctx.roundRect(x, y, barWidth, barHeight, 2);
+                    sctx.fill();
+                } else {
+                    sctx.fillRect(x, y, barWidth, barHeight);
+                }
+            }
         }
     } else {
         for (let i = 0; i < n; i++) {
             const bar = barArray[i];
             const barHeight = (bar.height / 100) * canvasHeight;
-            const x = barWidth * i + gap * i;
+            const x = stepX * i;
             const y = canvasHeight - barHeight;
             const stateColor = getBarStateColor(bar);
             if (style === 'dots') {
@@ -377,25 +438,19 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
                 sctx.fillStyle = getColor(bar, stateColor);
                 sctx.fill();
             } else if (style === 'floating-caps') {
-                const capH = 5;
                 sctx.globalAlpha = 0.28;
                 sctx.fillStyle = getColor(bar, stateColor);
                 sctx.fillRect(x, y, barWidth, barHeight);
                 sctx.globalAlpha = 1;
-                sctx.beginPath();
-                sctx.roundRect(x, y, barWidth, capH, 2);
                 sctx.fillStyle = stateColor || theme.text;
-                sctx.fill();
+                sctx.fillRect(x, y, barWidth, 5);
             } else if (style === 'neon-beams') {
                 const color = getColor(bar, stateColor);
-                sctx.save();
                 sctx.shadowColor = color;
                 sctx.shadowBlur = 12;
                 sctx.fillStyle = color;
-                sctx.beginPath();
-                sctx.roundRect(x, y, barWidth, barHeight, 2);
-                sctx.fill();
-                sctx.restore();
+                sctx.fillRect(x, y, barWidth, barHeight);
+                sctx.shadowBlur = 0;
             } else if (style === 'pendulum') {
                 const swing = ((bar.height - 50) / 50) * (Math.PI / 3);
                 const pivotX = x + barWidth / 2;
@@ -413,16 +468,11 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
                 sctx.arc(bobX, bobY, Math.max(3, Math.min(barWidth / 2, 6)), 0, Math.PI * 2);
                 sctx.fill();
             } else if (style === 'equalizer') {
-                const blockH = 6;
-                const blockGap = 3;
-                const step = blockH + blockGap;
-                const blocks = Math.floor(barHeight / step);
+                const step = 9;
+                const blocks = (barHeight / step) | 0;
                 sctx.fillStyle = getColor(bar, stateColor);
                 for (let b = 0; b < blocks; b++) {
-                    const by = canvasHeight - (b + 1) * step + blockGap;
-                    sctx.beginPath();
-                    sctx.roundRect(x, by, barWidth, blockH, 1.5);
-                    sctx.fill();
+                    sctx.fillRect(x, canvasHeight - (b + 1) * step + 3, barWidth, 6);
                 }
             } else if (style === 'dna') {
                 const phase = (i / n) * Math.PI * 4;
@@ -430,19 +480,20 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
                 const y1 = canvasHeight / 2 + Math.sin(phase) * amplitude;
                 const y2 = canvasHeight / 2 - Math.sin(phase) * amplitude;
                 const radius = Math.max(2.5, Math.min(barWidth / 2, 5));
+                const midX = x + barWidth / 2;
                 sctx.strokeStyle = stateColor || theme.border;
                 sctx.lineWidth = 1;
                 sctx.beginPath();
-                sctx.moveTo(x + barWidth / 2, y1);
-                sctx.lineTo(x + barWidth / 2, y2);
+                sctx.moveTo(midX, y1);
+                sctx.lineTo(midX, y2);
                 sctx.stroke();
                 sctx.fillStyle = stateColor || defaultColor;
                 sctx.beginPath();
-                sctx.arc(x + barWidth / 2, y1, radius, 0, Math.PI * 2);
+                sctx.arc(midX, y1, radius, 0, Math.PI * 2);
                 sctx.fill();
-                sctx.fillStyle = stateColor || `hsl(${Math.round((bar.height / 100) * 300)}, 80%, 55%)`;
+                sctx.fillStyle = stateColor || `hsl(${(bar.height * 3) | 0}, 80%, 55%)`;
                 sctx.beginPath();
-                sctx.arc(x + barWidth / 2, y2, radius, 0, Math.PI * 2);
+                sctx.arc(midX, y2, radius, 0, Math.PI * 2);
                 sctx.fill();
             } else if (style === 'gradient') {
                 const grad = sctx.createLinearGradient(0, y, 0, canvasHeight);
@@ -457,16 +508,12 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
                     grad.addColorStop(1, theme.surface);
                 }
                 sctx.fillStyle = grad;
-                sctx.beginPath();
-                sctx.roundRect(x, y, barWidth, barHeight, 2);
-                sctx.fill();
+                sctx.fillRect(x, y, barWidth, barHeight);
             } else if (style === '3d-blocks') {
                 const depth = Math.min(8, barWidth * 0.45);
                 const topY = Math.max(depth, y);
-                const h = canvasHeight - topY;
-                const baseColor = getColor(bar, stateColor);
-                sctx.fillStyle = baseColor;
-                sctx.fillRect(x, topY, barWidth, h);
+                sctx.fillStyle = getColor(bar, stateColor);
+                sctx.fillRect(x, topY, barWidth, canvasHeight - topY);
                 sctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
                 sctx.beginPath();
                 sctx.moveTo(x, topY);
@@ -486,14 +533,22 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
             } else if (style === 'mirrored') {
                 const centerY = (canvasHeight - barHeight) / 2;
                 sctx.fillStyle = getColor(bar, stateColor);
-                sctx.beginPath();
-                sctx.roundRect(x, centerY, barWidth, barHeight, 2);
-                sctx.fill();
+                if (useRoundRect) {
+                    sctx.beginPath();
+                    sctx.roundRect(x, centerY, barWidth, barHeight, 2);
+                    sctx.fill();
+                } else {
+                    sctx.fillRect(x, centerY, barWidth, barHeight);
+                }
             } else {
                 sctx.fillStyle = getColor(bar, stateColor);
-                sctx.beginPath();
-                sctx.roundRect(x, y, barWidth, barHeight, 2);
-                sctx.fill();
+                if (useRoundRect) {
+                    sctx.beginPath();
+                    sctx.roundRect(x, y, barWidth, barHeight, 2);
+                    sctx.fill();
+                } else {
+                    sctx.fillRect(x, y, barWidth, barHeight);
+                }
             }
         }
     }
@@ -507,37 +562,19 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
             sctx.drawImage(simCanvas, 4, 0);
             sctx.globalAlpha = 1;
             sctx.globalCompositeOperation = 'source-over';
-            const sliceCount = Math.floor(Math.random() * 4) + 2;
+            const sliceCount = ((Math.random() * 4) | 0) + 2;
             for (let i = 0; i < sliceCount; i++) {
                 const sliceY = Math.random() * (canvasHeight - 16);
                 const sliceH = 4 + Math.random() * 14;
                 const shiftX = (Math.random() - 0.5) * 26;
-                sctx.drawImage(
-                    simCanvas,
-                    0,
-                    sliceY,
-                    canvasWidth,
-                    sliceH,
-                    shiftX,
-                    sliceY,
-                    canvasWidth,
-                    sliceH
-                );
+                sctx.drawImage(simCanvas, 0, sliceY, canvasWidth, sliceH, shiftX, sliceY, canvasWidth, sliceH);
             }
             for (let i = 0; i < 3; i++) {
                 sctx.fillStyle = Math.random() > 0.5 ? 'rgba(0, 240, 255, 0.2)' : 'rgba(210, 168, 255, 0.2)';
-                sctx.fillRect(
-                    Math.random() * canvasWidth * 0.6,
-                    Math.random() * canvasHeight,
-                    50 + Math.random() * 140,
-                    2 + Math.random() * 3
-                );
+                sctx.fillRect(Math.random() * canvasWidth * 0.6, Math.random() * canvasHeight, 50 + Math.random() * 140, 2 + Math.random() * 3);
             }
         }
-        sctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
-        for (let y = 0; y < canvasHeight; y += 4) {
-            sctx.fillRect(0, y, canvasWidth, 1);
-        }
+        sctx.drawImage(getScanlinesCanvas(canvasWidth, canvasHeight), 0, 0);
         const badgeText = expGlitchBurst && Math.random() > 0.5 ? 'EXP3R1M3NT4L M0D3' : 'EXPERIMENTAL MODE';
         sctx.font = '700 11px "SF Mono", "Fira Code", Consolas, monospace';
         const textWidth = sctx.measureText(badgeText).width;
@@ -568,12 +605,6 @@ function renderBarsFrame(canvasWidth, canvasHeight) {
         sctx.fillStyle = '#d2a8ff';
         sctx.fillText(badgeText, textX, textY);
         sctx.restore();
-    }
-}
-async function drawBars(canvasWidth, canvasHeight) {
-    if(!overhead) {
-        renderBarsFrame(canvasWidth, canvasHeight);
-        await new Promise((resolve) => setTimeout(resolve, window.delay));
     }
 }
 window.drawBars = drawBars;

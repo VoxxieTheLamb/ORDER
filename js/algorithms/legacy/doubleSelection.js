@@ -17,7 +17,7 @@ async function doubleSelectionSort(array){
                 maxIdx = idx;
                 maxVal = currentVal;
             }
-            if(isLeThan(currentVal, maxVal)){
+            if(isLeThan(currentVal, minVal)){
                 minIdx = idx;
                 minVal = currentVal;
             }

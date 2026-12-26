@@ -80,10 +80,10 @@ const sortAlgorithms = {
     bubble: "optimizedBubbleSort",
     cocktail: "optimizedCocktailSort",
     selection: "optimizedSelectionSort",
-    doubleSelection: "doubleSelectionSort",
     insertion: "optimizedInsertionSort",
     shell: "shellSort",
     quick: "optimizedQuickSort",
+    doubleSelection: "optimizedDoubleSelectionSort",
     heap: "optimizedHeapSort",
     bogo: "bogoSort",
     advancedBogo: "advancedBogoSort",
@@ -95,12 +95,21 @@ const sortAlgorithms = {
     lQuick: "quickSort",
     lIntro: "introSort",
     lHeap: "heapSort",
+    ldoubleSelection: "doubleSelectionSort",
     stalin: "stalinSort",
     gnome: "gnomeSort",
     solarBitflip: "solarBitflipSort",
-    merge: "mergeSort",
+    merge: "optimizedMergeSort",
+    lMerge: "mergeSort",
     radix: "radixSort",
-    bitonic: "bitonicSort"
+    bitonic: "bitonicSort",
+    ccBubble: "bubbleSort_CHAOS_CAUGHT_version",
+    ccQuick: "quickSortStart_CHAOS_CAUGHT_version",
+    ccGnome: "gnomeSort_CHAOS_CAUGHT_version",
+    ccInsertion: "insertionSort_CHAOS_CAUGHT_version",
+    ccBogo: "bogoSort_CHAOS_CAUGHT_version",
+    ccSelection: "selectionSort_CHAOS_CAUGHT_version",
+    ccAdvancedBogo: "advancedBogoSort_CHAOS_CAUGHT_version"
 };
 
 window.sorters = new Proxy(sortAlgorithms, {
@@ -120,8 +129,22 @@ window.sorters = new Proxy(sortAlgorithms, {
                 
                 if (typeof sortFn === 'function') {
                     resetRecursionTree();
+                    const now = new Date();
+                    const startTime = now.toLocaleTimeString([], { 
+                        hour12: false, 
+                        hour: '2-digit', 
+                        minute: '2-digit', 
+                        second: '2-digit', 
+                        fractionalSecondDigits: 3 
+                    });
+                    window.sortStartTime = performance.now();
+                    
+                    if (fnName.includes("CHAOS_CAUGHT")) {
+                        consoles.warn("Chaos Caught represents the definitive legacy of Order. Currently, the system lacks audio output and exhibits the highest degree of instability to date, characterized by widespread algorithmic failures. Users are advised to proceed with caution.");
+                    }
+                    
                     sortFn(barArray);
-                    consoles.system(`Sorting engine started. Sort: ${window.currentSort} Sort.`);
+                    consoles.system(`Sorting engine started at ${startTime}. Sort: ${window.currentSort} Sort.`);
                 } else {
                     consoles.error(`Default algorithm bubbleSort is not loaded yet!`);
                 }

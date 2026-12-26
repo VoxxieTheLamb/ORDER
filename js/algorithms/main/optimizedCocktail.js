@@ -1,51 +1,77 @@
-async function optimizedCocktailSort(array){
+async function optimizedCocktailSort(array) {
     let low = 0;
     let high = array.length - 1;
-    for(let loop = 0; loop < (array.length - 1) / 2; loop++){
+    const width = simCanvas.width;
+    const height = simCanvas.height;
+
+    while (isLeThan(low, high)) {
         window.loopCount++;
-        let isNotSorted = false;
-        for(let j = low; j < high; j++){
+        let lastSwap = -1;
+
+        for (let j = low; isLeThan(j, high); j++) {
+            if (!checkSort()) return;
             window.loopCount++;
-            let a = array[j];
-            let b = array[j + 1];
-            let aVal = getValue(array, j);
-            let bVal = getValue(array, j + 1);
-            highlightCurrentBar(a);
-            highlightCurrentBar(b);
-            if(isGrThan(aVal, bVal)) {
+            const a = array[j];
+            const b = array[j + 1];
+            const aVal = getValue(array, j);
+            const bVal = getValue(array, j + 1);
+
+            if (!overhead) {
+                highlightCurrentBar(a);
+                highlightCurrentBar(b);
+            }
+
+            if (isGrThan(aVal, bVal)) {
                 await swap(array, j, j + 1);
-                isNotSorted = true;
+                if (!checkSort()) return;
+                lastSwap = j;
             }
-            returnCurrentBar(a);
-            returnCurrentBar(b);
-            await drawBars(simCanvas.width, simCanvas.height);
-            if(!checkSort()) return;
-            
+
+            if (!overhead) {
+                returnCurrentBar(a);
+                returnCurrentBar(b);
+                await drawBars(width, height);
+            }
+
+            if (!checkSort()) return;
         }
-        high--;
-        if(!isNotSorted) break;
-        isNotSorted = false;
-        for(let k = high; k > low; k--){
+
+        if (isEqTo(lastSwap, -1)) break;
+        high = lastSwap;
+        if (isGEQTo(low, high)) break;
+
+        lastSwap = -1;
+        for (let k = high; isGrThan(k, low); k--) {
+            if (!checkSort()) return;
             window.loopCount++;
-            let a = array[k];
-            let b = array[k - 1];
-            let aVal = getValue(array, k);
-            let bVal = getValue(array, k - 1);
-            highlightCurrentBar(a);
-            highlightCurrentBar(b);
-            if(isLeThan(aVal, bVal)) {
-                await swap(array, k, k - 1);
-                isNotSorted = true;
+            const a = array[k];
+            const b = array[k - 1];
+            const aVal = getValue(array, k);
+            const bVal = getValue(array, k - 1);
+
+            if (!overhead) {
+                highlightCurrentBar(a);
+                highlightCurrentBar(b);
             }
-            returnCurrentBar(a);
-            returnCurrentBar(b);
-            await drawBars(simCanvas.width, simCanvas.height);
-            if(!checkSort()) return;
-            
+
+            if (isLeThan(aVal, bVal)) {
+                await swap(array, k, k - 1);
+                if (!checkSort()) return;
+                lastSwap = k;
+            }
+
+            if (!overhead) {
+                returnCurrentBar(a);
+                returnCurrentBar(b);
+                await drawBars(width, height);
+            }
+
+            if (!checkSort()) return;
         }
-        low++;
-        if(!isNotSorted) break;
+
+        if (isEqTo(lastSwap, -1)) break;
+        low = lastSwap;
     }
-    await endSort(array);
-    return;
+
+    if (checkSort()) await endSort(array);
 }

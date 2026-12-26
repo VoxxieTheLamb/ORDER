@@ -1,57 +1,65 @@
 async function advancedBogoSort(array) {
-    let locked = 0;
+    const len = array.length;
+    const width = simCanvas.width;
+    const height = simCanvas.height;
     let shuffles = 0;
 
-    while (locked < array.length - 1) {
-        window.loopCount++;
-        let isSorted = true;
-
-        for (let idx = locked; idx < array.length - 1; idx++) {
+    if (isGrThan(len, 1)) {
+        const sortedValues = new Array(len);
+        for (let i = 0; isLeThan(i, len); i++) {
             window.loopCount++;
-            let iVal = getValue(array, idx);
-            let jVal = getValue(array, idx + 1);
-            if(!checkSort()) return;
-            if (isGrThan(iVal, jVal)) {
-                isSorted = false;
-                await swap(array, idx, idx + 1);
-                await drawBars(simCanvas.width, simCanvas.height);
-                if(!checkSort()) return;
-                break;
-                
-            }
+            sortedValues[i] = getValue(array, i);
         }
-        if (isSorted) break;
-        let minVal = getValue(array, locked);
-        let isSmallest = true;
-        for (let k = locked + 1; k < array.length; k++) {
+        sortedValues.sort((a, b) => a - b);
+
+        const unlocked = [];
+        for (let i = 0; isLeThan(i, len); i++) {
             window.loopCount++;
-            if (isLeThan(getValue(array, k), minVal)) {
-                isSmallest = false;
-                if(!checkSort()) return;
-                break;
+            if (isNEQTo(getValue(array, i), sortedValues[i])) {
+                unlocked.push(i);
             }
         }
 
-        if (isSmallest) {
-            locked++;
-            continue;
-        }
-
-        shuffles++;
-        for (let j = array.length - 1; j > locked; j--) {
+        while (isGrThan(unlocked.length, 1)) {
+            if (!checkSort()) return;
             window.loopCount++;
-            const randomIdx = locked + Math.floor(Math.random() * (j - locked + 1));
-            await swap(array, j, randomIdx);
-            await drawBars(simCanvas.width, simCanvas.height);
+            shuffles++;
+
+            let didSwap = false;
+            for (let j = unlocked.length - 1; isGrThan(j, 0); j--) {
+                if (!checkSort()) return;
+                window.loopCount++;
+                const randomSlot = Math.floor(Math.random() * (j + 1));
+                if (isNEQTo(j, randomSlot)) {
+                    await swap(array, unlocked[j], unlocked[randomSlot]);
+                    if (!checkSort()) return;
+                    didSwap = true;
+                }
+            }
+
+            if (didSwap && !overhead) {
+                await drawBars(width, height);
+                if (!checkSort()) return;
+            }
+
+            let writeIdx = 0;
+            for (let readIdx = 0; isLeThan(readIdx, unlocked.length); readIdx++) {
+                window.loopCount++;
+                const arrIdx = unlocked[readIdx];
+                if (isNEQTo(getValue(array, arrIdx), sortedValues[arrIdx])) {
+                    unlocked[writeIdx++] = arrIdx;
+                }
+            }
+            unlocked.length = writeIdx;
         }
-        if(!checkSort()) return;
     }
 
+    if (!checkSort()) return;
     await endSort(array);
 
-    if (isGrThan(array.length, 20)) {
+    if (isGrThan(len, 20)) {
         let chance = 1n;
-        for (let a = array.length; a > 0; a--) {
+        for (let a = len; isGrThan(a, 1); a--) {
             window.loopCount++;
             chance *= BigInt(a);
         }

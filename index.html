@@ -74,17 +74,17 @@
                         <option value="Cocktail">Cocktail Sort</option>
                         <option value="DoubleSelection">Double Selection Sort</option>
                         <option value="Heap">Heap Sort</option>
-                        <option value="Merge">Merge Sort</option>
                         <option value="Insertion">Insertion Sort</option>
                         <option value="Intro">IntroSort</option>
+                        <option value="Merge">Merge Sort</option>
                         <option value="Quick">Quick Sort</option>
                         <option value="Radix">Radix Sort</option>
                         <option value="Selection">Selection Sort</option>
                         <option value="Shell">Shell Sort</option>
                     </optgroup>
-                    <optgroup label="Meme Sorts" class="experimental-only">
-                        <option value="Bogo">The Best Sort</option>
-                        <option value="AdvancedBogo">The Smart Sort</option>
+                    <optgroup label="Meme sorts Ig idk uwu" class="experimental-only">
+                        <option value="Bogo">The Best Sort (Bogo Sort)</option>
+                        <option value="AdvancedBogo">The Smart Sort (AdvancedBogo Sort)</option>
                         <option value="Stalin">Stalin Sort</option>
                         <option value="Gnome">Gnome Sort</option>
                         <option value="SolarBitflip">Miracle Sort</option>
@@ -95,8 +95,19 @@
                         <option value="lInsertion" class="experimental-only">Legacy Insertion Sort</option>
                         <option value="lHeap">Legacy Heap Sort</option>
                         <option value="lIntro">Legacy IntroSort</option>
+                        <option value="lMerge">Legacy Merge Sort</option>
+                        <option value="lDoubleSelection">Legacy Double Selection Sort</option>
                         <option value="lQuick" class="experimental-only">Legacy "Quick" Sort</option>
                         <option value="lSelection" class="experimental-only">Legacy Selection Sort</option>
+                    </optgroup>
+                    <optgroup label="CHAOS CAUGHT Sorts" class="experimental-only">
+                        <option value="ccBubble">CHAOS CAUGHT Bubble Sort</option>
+                        <option value="ccSelection">CHAOS CAUGHT Selection Sort</option>
+                        <option value="ccInsertion">CHAOS CAUGHT Insertion Sort</option>
+                        <option value="ccQuick">CHAOS CAUGHT Intro/Quick Sort</option>
+                        <option value="ccGnome">CHAOS CAUGHT Gnome Sort</option>
+                        <option value="ccBogo">CHAOS CAUGHT Bogo Sort</option>
+                        <option value="ccAdvancedBogo">CHAOS CAUGHT Advanced Bogo Sort</option>
                     </optgroup>
                 </select>
             </div>
@@ -519,33 +530,33 @@
         </div>
     </div>
     <div id="regressionModal" class="modal-overlay hidden">
-    <div class="modal-content" style="max-width: 900px;">
-        <div class="modal-header">
-            <h3>PERFORMANCE REGRESSION &amp; VERSION DIFF DETECTOR</h3>
-            <div style="display:flex; gap:8px; align-items:center;">
-                <select id="regMetricSelect" class="modal-btn">
-                    <option value="total">Total Ops (R+W)</option>
-                    <option value="comparisons">Comparisons</option>
-                    <option value="reads">Reads</option>
-                    <option value="writes">Writes</option>
-                </select>
-                <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:4px;">
-                    Threshold %
-                    <input id="regThresholdInput" type="number" min="1" max="100" step="1" value="5" class="modal-btn" style="width:56px;" />
-                </label>
-                <button id="uploadBaselineBtn" class="modal-btn" style="border-color:#38bdf8; color:#38bdf8;">Load Baseline JSON</button>
-                <button id="clearBaselineBtn" class="modal-btn hidden">Clear Baseline</button>
-                <input type="file" id="baselineJsonInput" accept=".json,application/json" class="hidden" />
-                <button id="closeRegressionBtn" class="modal-btn">✕</button>
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>PERFORMANCE REGRESSION &amp; VERSION DIFF DETECTOR</h3>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <select id="regMetricSelect" class="modal-btn">
+                        <option value="total">Total Ops (R+W)</option>
+                        <option value="comparisons">Comparisons</option>
+                        <option value="reads">Reads</option>
+                        <option value="writes">Writes</option>
+                    </select>
+                    <label style="font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:4px;">
+                        Threshold %
+                        <input id="regThresholdInput" type="number" min="1" max="100" step="1" value="5" class="modal-btn" style="width:56px;" />
+                    </label>
+                    <button id="uploadBaselineBtn" class="modal-btn" style="border-color:#38bdf8; color:#38bdf8;">Load Baseline JSON</button>
+                    <button id="clearBaselineBtn" class="modal-btn hidden">Clear Baseline</button>
+                    <input type="file" id="baselineJsonInput" accept=".json,application/json" class="hidden" />
+                    <button id="closeRegressionBtn" class="modal-btn">✕</button>
+                </div>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+                <div id="regCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
+                <canvas id="regressionCanvas" style="width:100%; height:240px; border-radius:6px;"></canvas>
+                <div id="regTableWrap" style="overflow-x:auto;"></div>
             </div>
         </div>
-        <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
-            <div id="regCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;"></div>
-            <canvas id="regressionCanvas" style="width:100%; height:240px; border-radius:6px;"></canvas>
-            <div id="regTableWrap" style="overflow-x:auto;"></div>
-        </div>
     </div>
-</div>
 </div>
 </body>
 </html>

@@ -394,37 +394,68 @@ consoleCanvas.addEventListener('mousemove', (mouse) => {
     consoleCanvas.style.cursor = overClear ? "pointer" : "default";
 });
 async function endSort(array) {
-    const maxVal = Math.max(...array.map(bar => bar ? bar.height : 0)) || 1;
+    window.sortDuration = window.sortStartTime 
+    ? ((performance.now() - window.sortStartTime) / 1000).toFixed(3) 
+    : "0.000";
+    const len = array.length;
+    if (len === 0) return;
+    
+    let maxVal = 1;
+    for (let i = 0; i < len; i++) {
+        if (array[i] && array[i].height > maxVal) {
+            maxVal = array[i].height;
+        }
+    }
     window.maxValue = maxVal;
-    let waveWidth = Math.ceil(array.length * 0.2);
     
-    for (let idx = 0; idx < array.length; idx++) {
+    const width = simCanvas.width;
+    const height = simCanvas.height;
+    let waveWidth = Math.ceil(len * 0.2);
+    
+    const step = Math.max(1, Math.floor(len / 30));
+    
+    for (let idx = 0; idx < len; idx++) {
         highlightCurrentBar(array[idx]);
-        if (idx - waveWidth >= 0) returnCurrentBar(array[idx - waveWidth]);
-        await drawBars(simCanvas.width, simCanvas.height);
-        if (array[idx]) sendClick(array[idx].height, maxVal);
+        if (idx - waveWidth >= 0) {
+            returnCurrentBar(array[idx - waveWidth]);
+        }
+        
+        
+        if (idx % step === 0 || idx === len - 1) {
+            await drawBars(width, height);
+            if (array[idx]) sendClick(array[idx].height, maxVal);
+        }
     }
     
-    for (waveWidth; waveWidth !== 0; waveWidth--) {
-        returnCurrentBar(array[array.length - waveWidth]);
-        await drawBars(simCanvas.width, simCanvas.height);
+    let counter = 0;
+    for (; waveWidth > 0; waveWidth--) {
+        returnCurrentBar(array[len - waveWidth]);
+        counter++;
+        if (counter % step === 0 || waveWidth === 1) {
+            await drawBars(width, height);
+        }
     }
     
-    for (let idx = 0; idx < array.length; idx++) {
+    for (let idx = 0; idx < len; idx++) {
         highlightCurrentBar(array[idx]);
     }
-    await drawBars(simCanvas.width, simCanvas.height);
+    await drawBars(width, height);
     sendComplete();
     
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    for (let idx = 0; idx < array.length; idx++) {
+    await new Promise(resolve => setTimeout(resolve, 400));
+    
+    for (let idx = 0; idx < len; idx++) {
         returnCurrentBar(array[idx]);
     }
-    await drawBars(simCanvas.width, simCanvas.height);
+    await drawBars(width, height);
+    
     readAllSorts();
     window.readCount = 0;
     window.writeCount = 0;
     window.swapCount = 0;
+    window.readCount_CHAOS_CAUGHT_version = 0;
+    window.writeCount_CHAOS_CAUGHT_version = 0;
+    window.swapCount_CHAOS_CAUGHT_version = 0;
     window.comparisonCount = 0;
     window.loopCount = 0;
     window.sort++;
@@ -439,6 +470,8 @@ async function readAllSorts() {
         window.sessionSolves[sortName] = [];
     }
     
+    const duration = window.sortDuration || "0.000";
+    
     const run = {
         bars: window.bars,
         reads: window.readCount,
@@ -449,7 +482,8 @@ async function readAllSorts() {
         peakMemory: window.peakAuxBytes || 0,
         maxDepth: window.maxRecursionDepth || 0,
         total: window.readCount + window.writeCount,
-        delay: window.delay
+        delay: window.delay,
+        time: parseFloat(duration)
     };
     
     window.sessionSolves[sortName].push(run);
@@ -465,7 +499,7 @@ async function readAllSorts() {
     renderStatsModal();
     
     consoles.success(
-        `Sort: ${sortName} (#${totals.length})\nBar Count: ${run.bars}\nReads: ${run.reads} | Writes: ${run.writes}\nSwaps: ${run.swaps} | Comparisons: ${run.comparisons}\nLoops: ${run.loop} | Peak Aux: ${run.peakMemory} B (Depth: ${run.maxDepth})\nTotal Ops: ${run.total}\nMo3: ${mo3} | Mo5: ${mo5} | Mo12: ${mo12}`,
+        `Sort: ${sortName} (#${totals.length}) — Time: ${duration}s\nBar Count: ${run.bars}\nReads: ${run.reads} | Writes: ${run.writes}\nSwaps: ${run.swaps} | Comparisons: ${run.comparisons}\nLoops: ${run.loop} | Peak Aux: ${run.peakMemory} B (Depth: ${run.maxDepth})\nTotal Ops: ${run.total}\nMo3: ${mo3} | Mo5: ${mo5} | Mo12: ${mo12}`,
         true
     );
 }
